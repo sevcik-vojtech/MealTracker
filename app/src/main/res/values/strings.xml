@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">AND_semestral_project</string>
+    <string name="calories">calories</string>
+    <string name="fiber">fiber</string>
+    <string name="alcohol">alcohol</string>
+    <string name="protein">protein</string>
+    <string name="sugar">sugar</string>
+    <string name="fat">fat</string>
+    <string name="overview_title">Overview</string>
+    <string name="diet_rating">Today\'s rating</string>
+    <string name="hearth_eyes_emoji">😍</string>
 </resources>

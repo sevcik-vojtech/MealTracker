@@ -1,4 +1,4 @@
-package cz.cvut.fit.sevcivo2.and_semestral_project.ui.theme
+package cz.cvut.fit.sevcivo2.and_semestral_project.core.presentation.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

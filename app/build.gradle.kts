@@ -1,6 +1,7 @@
 plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.kotlin.compose)
+  alias(libs.plugins.ksp)
 }
 
 android {
@@ -52,4 +53,24 @@ dependencies {
   androidTestImplementation(libs.androidx.compose.ui.test.junit4)
   debugImplementation(libs.androidx.compose.ui.tooling)
   debugImplementation(libs.androidx.compose.ui.test.manifest)
+
+  implementation(platform(libs.koin.bom))
+  implementation(libs.koin.android)
+  implementation(libs.koin.android.compose)
+
+  implementation(libs.kotlin.serialization.json)
+
+  implementation(libs.ktor.okhttp)
+  implementation(libs.ktor.contentNegotiation)
+  implementation(libs.ktor.logging)
+  implementation(libs.ktor.serialization.json)
+
+  implementation(libs.material)
+
+  implementation(libs.coil.compose)
+  implementation(libs.coil.network)
+
+  implementation(libs.android.room)
+  ksp(libs.android.room.compiler)
+
 }

@@ -1,6 +1,5 @@
-package cz.cvut.fit.sevcivo2.and_semestral_project.ui.theme
+package cz.cvut.fit.sevcivo2.and_semestral_project.core.presentation.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
