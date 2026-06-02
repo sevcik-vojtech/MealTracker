@@ -91,19 +91,20 @@ class AddViewModel(private val repository: MealRepository) : ViewModel() {
 }
 
 sealed interface AddScreenState {
+  val query: String
   data class Loading(
-    val query: String
+    override val query: String
   ) : AddScreenState
   data class Content(
-    val query: String,
+    override val query: String,
     val meals: List<Meal>
   ) : AddScreenState
 
   data class Empty(
-    val query: String,
+    override val query: String,
     val recommended: List<Meal>,
   ) : AddScreenState
   data class Error(
-    val query: String
+    override val query: String
   ) : AddScreenState
 }

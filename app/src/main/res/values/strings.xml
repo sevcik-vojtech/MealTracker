@@ -9,4 +9,7 @@
     <string name="overview_title">Overview</string>
     <string name="diet_rating">Today\'s rating</string>
     <string name="hearth_eyes_emoji">😍</string>
+    <string name="meal_suggestions_title">Meal suggestions:</string>
+    <string name="search_preview">Search</string>
+    <string name="error">Error :(</string>
 </resources>

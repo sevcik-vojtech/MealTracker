@@ -34,6 +34,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.koin.androidx.compose.koinViewModel
 import cz.cvut.fit.sevcivo2.and_semestral_project.R
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.domain.Meal
+import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.MealCard
 
 @Composable
 fun OverviewViewModel(
@@ -42,7 +43,7 @@ fun OverviewViewModel(
 ){
   val screenState by viewModel.screenStateStream.collectAsStateWithLifecycle()
 
-  OverviewScreen(
+  OverviewScreenContent(
     screenState,
     onAddClick
   )
@@ -50,7 +51,7 @@ fun OverviewViewModel(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun OverviewScreen(
+fun OverviewScreenContent(
   screenState: OverviewScreenState,
   onAddClick: () -> Unit,
 ){
@@ -111,25 +112,6 @@ private fun ContentState(meals: ArrayList<Meal>, contentPadding: PaddingValues){
         onClick = {}
       )
     }
-  }
-}
-
-@Composable
-private fun MealCard(meal: Meal, onClick: () -> Unit){
-  Card(
-    modifier = Modifier
-      .clickable(onClick = onClick)
-      .border(
-        width = 1.dp,
-        color = MaterialTheme.colorScheme.tertiaryContainer,
-        shape = RoundedCornerShape(12.dp)
-      ),
-    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
-  ){
-    MealListItem(
-      meal = meal,
-      modifier = Modifier.fillMaxWidth()
-    )
   }
 }
 
