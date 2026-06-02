@@ -6,11 +6,13 @@ import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.domain.Meal
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-class OverviewViewModel(
-  private val mealRepository: MealRepository,
-) : ViewModel() {
+class OverviewViewModel() : ViewModel() {
   private val _screenStateStream = MutableStateFlow<OverviewScreenState>(OverviewScreenState.Empty)
   val screenStateStream get() = _screenStateStream.asStateFlow()
+
+  fun addMeal(meal: Meal){
+    // TODO
+  }
 }
 
 sealed interface OverviewScreenState{

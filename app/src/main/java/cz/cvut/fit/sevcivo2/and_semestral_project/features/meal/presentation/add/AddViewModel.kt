@@ -1,0 +1,109 @@
+package cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.add
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.data.MealRepository
+import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.domain.Meal
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+class AddViewModel(private val repository: MealRepository) : ViewModel() {
+  private val _screenStateStream = MutableStateFlow<AddScreenState>(AddScreenState.Loading(query = ""))
+  val screenStateStream get() = _screenStateStream.asStateFlow()
+
+  private var cachedMeals = listOf<Meal>()
+
+  init {
+    viewModelScope.launch {
+      // TODO should only get meals fitting the diet criteria?
+      val results = repository.getMeals()
+      if(results.isSuccess){
+        cachedMeals = results.meals
+        _screenStateStream.value = AddScreenState.Empty(
+          query = "",
+          recommended = filterMealsByNutrients(
+            results.meals,
+            1000,
+            1000,
+            0,
+            1000,
+            1000,
+            1000
+          )
+        )
+      }
+      else{
+        _screenStateStream.value = AddScreenState.Error(query = "")
+      }
+    }
+  }
+
+  fun filterMealsByNutrients(
+    meals: List<Meal>,
+    maxCalories: Int,
+    maxFiber: Int,
+    maxAlcohol: Int,
+    maxProtein: Int,
+    maxSugar: Int,
+    maxFat: Int
+  ): List<Meal> {
+    return meals.filter { meal ->
+      meal.calories < maxCalories &&
+              meal.fiber < maxFiber &&
+              meal.alcohol < maxAlcohol &&
+              meal.protein < maxProtein &&
+              meal.sugar < maxSugar &&
+              meal.fat < maxFat
+    }
+  }
+
+  fun filterMealsByName(query: String) : List<Meal> {
+    return cachedMeals.filter {
+      it.name.contains(query, ignoreCase = true)
+    }
+  }
+
+  fun searchMeals(query: String){
+    if(query.isBlank()){
+      clearText()
+    }
+    else{
+      _screenStateStream.update {
+        AddScreenState.Content(query, filterMealsByName(query))
+      }
+    }
+  }
+
+  fun clearText() {
+    _screenStateStream.update { AddScreenState.Empty(
+      query = "",
+      recommended = filterMealsByNutrients(
+        cachedMeals,
+        1000,
+        1000,
+        0,
+        1000,
+        1000,
+        1000)) }
+  }
+}
+
+sealed interface AddScreenState {
+  data class Loading(
+    val query: String
+  ) : AddScreenState
+  data class Content(
+    val query: String,
+    val meals: List<Meal>
+  ) : AddScreenState
+
+  data class Empty(
+    val query: String,
+    val recommended: List<Meal>,
+  ) : AddScreenState
+  data class Error(
+    val query: String
+  ) : AddScreenState
+}
