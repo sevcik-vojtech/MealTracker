@@ -1,5 +1,6 @@
 package cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.add
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.data.MealRepository
@@ -19,18 +20,19 @@ class AddViewModel(private val repository: MealRepository) : ViewModel() {
     viewModelScope.launch {
       // TODO should only get meals fitting the diet criteria?
       val results = repository.getMealsMock()
+      //Log.d("NUMBER_OF_MEALS:", results.meals.size.toString())
       if(results.isSuccess){
         cachedMeals = results.meals
         _screenStateStream.value = AddScreenState.Empty(
           query = "",
           recommended = filterMealsByNutrients(
             results.meals,
-            1000,
-            1000,
-            0,
-            1000,
-            1000,
-            1000
+            1000000,
+            1000000,
+            1000000,
+            10000000,
+            10000000,
+            10000000
           )
         )
       }

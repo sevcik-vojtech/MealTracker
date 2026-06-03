@@ -1,5 +1,6 @@
 package cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.add
 
+import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -112,6 +113,7 @@ private fun EmptyState(
   meals: List<Meal>,
   contentPadding: PaddingValues
 ){
+  //Log.d("NUMBER_OF_MEALS:", meals.size.toString())
   Card(modifier = Modifier
     .fillMaxWidth()
     .padding(8.dp)) {
