@@ -36,7 +36,6 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun AddScreen(
   onBackClick: () -> Unit,
-  onMealClick: (Long) -> Unit,
   viewModel: AddViewModel = koinViewModel()
 ){
   val screenState by viewModel.screenStateStream.collectAsStateWithLifecycle()
@@ -44,7 +43,6 @@ fun AddScreen(
   AddScreenContent(
     screenState = screenState,
     onBackClick = onBackClick,
-    onMealClick = { onMealClick(it.id) },
     onQueryChange = viewModel::searchMeals
   )
 }
@@ -54,7 +52,6 @@ fun AddScreen(
 fun AddScreenContent(
   screenState: AddScreenState,
   onBackClick: () -> Unit,
-  onMealClick: (Meal) -> Unit,
   onQueryChange: (String) -> Unit,
 ){
   Scaffold(
@@ -87,14 +84,12 @@ fun AddScreenContent(
       is AddScreenState.Loading -> LoadingState()
       is AddScreenState.Empty -> EmptyState(
         screenState.recommended,
-        contentPadding,
-        onMealClick
+        contentPadding
       )
       is AddScreenState.Error -> ErrorState()
       is AddScreenState.Content -> ContentState(
         screenState.meals,
-        contentPadding,
-        onMealClick
+        contentPadding
       )
     }
   }
@@ -113,8 +108,7 @@ private fun ErrorState(){
 @Composable
 private fun EmptyState(
   meals: List<Meal>,
-  contentPadding: PaddingValues,
-  onMealClick: (Meal) -> Unit
+  contentPadding: PaddingValues
 ){
   Card() {
     Column() {
@@ -129,7 +123,7 @@ private fun EmptyState(
         items(meals, key = { it.id }){ meal ->
           MealCard(
             meal = meal,
-            onClick = { onMealClick(meal) }
+            onClick = {  }
           )
         }
       }
@@ -140,8 +134,7 @@ private fun EmptyState(
 @Composable
 private fun ContentState(
   meals: List<Meal>,
-  contentPadding: PaddingValues,
-  onMealClick: (Meal) -> Unit
+  contentPadding: PaddingValues
   ){
   LazyColumn(
     modifier = Modifier
@@ -153,7 +146,7 @@ private fun ContentState(
     items(meals, key = { it.id }){ meal ->
       MealCard(
         meal = meal,
-        onClick = { onMealClick(meal) }
+        onClick = {  }
       )
     }
   }

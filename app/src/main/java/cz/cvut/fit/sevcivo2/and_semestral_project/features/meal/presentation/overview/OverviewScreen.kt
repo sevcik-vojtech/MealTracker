@@ -37,7 +37,7 @@ import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.domain.Meal
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.MealCard
 
 @Composable
-fun OverviewViewModel(
+fun OverviewScreen(
   onAddClick: () -> Unit,
   viewModel: OverviewViewModel = koinViewModel(),
 ){

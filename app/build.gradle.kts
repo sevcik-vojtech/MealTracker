@@ -70,6 +70,11 @@ dependencies {
   implementation(libs.coil.compose)
   implementation(libs.coil.network)
 
+  implementation(libs.android.navigation3.runtime)
+  implementation(libs.android.navigation3.ui)
+  implementation(libs.android.lifecycle.viewmodel.navigation3)
+
+
   implementation(libs.android.room)
   ksp(libs.android.room.compiler)
 

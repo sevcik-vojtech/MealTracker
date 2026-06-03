@@ -18,7 +18,7 @@ class AddViewModel(private val repository: MealRepository) : ViewModel() {
   init {
     viewModelScope.launch {
       // TODO should only get meals fitting the diet criteria?
-      val results = repository.getMeals()
+      val results = repository.getMealsMock()
       if(results.isSuccess){
         cachedMeals = results.meals
         _screenStateStream.value = AddScreenState.Empty(

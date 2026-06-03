@@ -16,7 +16,8 @@ ksp = "2.3.5"
 ktor = "3.4.2"
 material = "1.13.0"
 coil = "3.4.0"
-
+android-navigation3 = "1.1.0"
+android-lifecycle = "2.10.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -47,6 +48,9 @@ ktor-serialization-json = { module = "io.ktor:ktor-serialization-kotlinx-json", 
 material = { module = "com.google.android.material:material", version.ref = "material" }
 coil-compose = {group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil"}
 coil-network = { group = "io.coil-kt.coil3", name = "coil-network-okhttp", version.ref = "coil" }
+android-navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "android-navigation3" }
+android-navigation3-ui = { module = "androidx.navigation3:navigation3-ui", version.ref = "android-navigation3" }
+android-lifecycle-viewmodel-navigation3 = { module = "androidx.lifecycle:lifecycle-viewmodel-navigation3", version.ref = "android-lifecycle" }
 
 
 [plugins]
