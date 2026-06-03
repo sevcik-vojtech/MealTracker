@@ -46,7 +46,7 @@ fun MainScreen(){
           bottomTabs.forEachIndexed { index, tab ->
             NavigationBarItem(
               painter = painterResource(id = tab.icon),
-              name = stringResource(id = tab.title),
+              name = "",
               selected = currentTabIndex == index,
               onClick = {
                 val tabKey = tab.backStackKey
@@ -77,13 +77,12 @@ fun MainScreen(){
 
 private data class BottomTab(
   val backStackKey: BackStackKey,
-  @StringRes val title: Int,
   @DrawableRes val icon: Int,
 )
 
 private val bottomTabs = listOf(
-  BottomTab(BackStackKey.Overview, R.string.overview_title, R.drawable.meal),
-  BottomTab(BackStackKey.Profile, R.string.profile_title, R.drawable.profile),
+  BottomTab(BackStackKey.Overview,  R.drawable.meal),
+  BottomTab(BackStackKey.Profile, R.drawable.profile),
 )
 
 @Composable

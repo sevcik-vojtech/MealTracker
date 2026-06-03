@@ -13,7 +13,7 @@ class MealRepository {
         Meal(0, "Leftover salad", 150, 225, 0, 10, 5, 15, "image"),
         Meal(0, "EINE MILLIONEN BIER", 400, 0, 500, 5, 5, 0, "image"),
       ),
-      false)
+      true)
   }
 
 

@@ -56,7 +56,9 @@ fun AddScreenContent(
 ){
   Scaffold(
     topBar = {
-      Column {
+      Column(modifier = Modifier
+        .padding(8.dp)
+      ) {
         TopAppBar(
           navigationIcon = {
             IconButton(onClick = onBackClick){
@@ -97,7 +99,7 @@ fun AddScreenContent(
 
 @Composable
 private fun LoadingState(){
-
+  Text(text = "LOADING")
 }
 
 @Composable
@@ -110,8 +112,13 @@ private fun EmptyState(
   meals: List<Meal>,
   contentPadding: PaddingValues
 ){
-  Card() {
-    Column() {
+  Card(modifier = Modifier
+    .fillMaxWidth()
+    .padding(8.dp)) {
+    Column(modifier = Modifier
+      .fillMaxSize()
+      .padding(contentPadding)
+    ) {
       Text(text = stringResource(R.string.meal_suggestions_title))
       LazyColumn(
         modifier = Modifier

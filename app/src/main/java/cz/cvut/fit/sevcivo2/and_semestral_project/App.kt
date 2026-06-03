@@ -1,4 +1,4 @@
-package cz.cvut.fit.sevcivo2.and_semestral_project.features.meal
+package cz.cvut.fit.sevcivo2.and_semestral_project
 
 import android.app.Application
 import cz.cvut.fit.sevcivo2.and_semestral_project.core.di.coreModule
