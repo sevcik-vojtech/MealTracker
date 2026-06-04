@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import cz.cvut.fit.sevcivo2.and_semestral_project.R
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.domain.Meal
-import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.MealCard
+import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.MealCardAdd
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -134,7 +134,7 @@ private fun EmptyState(
         verticalArrangement = Arrangement.spacedBy(4.dp)
       ) {
         items(meals, key = { it.id }){ meal ->
-          MealCard(
+          MealCardAdd(
             meal = meal,
             onClick = { onMealClick(meal) }
           )
@@ -158,7 +158,7 @@ private fun ContentState(
     verticalArrangement = Arrangement.spacedBy(4.dp)
   ) {
     items(meals, key = { it.id }){ meal ->
-      MealCard(
+      MealCardAdd(
         meal = meal,
         onClick = { onMealClick(meal) }
       )

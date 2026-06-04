@@ -40,7 +40,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.koin.androidx.compose.koinViewModel
 import cz.cvut.fit.sevcivo2.and_semestral_project.R
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.domain.Meal
-import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.MealCard
+import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.MealCardOverview
 
 @Composable
 fun OverviewScreen(
@@ -71,26 +71,28 @@ fun OverviewScreenContent(
           )
         },
       )
+    },
+    floatingActionButton = {
+      FloatingActionButton(
+        onClick = { onAddClick() }
+      ) {
+        Icon(Icons.Filled.Add, "Add a meal")
+      }
     }
   ) { contentPadding ->
-    Column(modifier = Modifier
+    Column(
+      modifier = Modifier
       .fillMaxSize()
       .padding(contentPadding),
-      verticalArrangement = Arrangement.spacedBy(4.dp)) {
+      verticalArrangement = Arrangement.spacedBy(12.dp)) {
       DietRatingPanel()
       when (screenState){
         is OverviewScreenState.Empty -> EmptyState()
         is OverviewScreenState.Error -> ErrorState()
         is OverviewScreenState.Content -> ContentState(
           screenState.meals,
-          contentPadding
+          Modifier.weight(1f)
         )
-      }
-      FloatingActionButton(
-        onClick = { onAddClick() },
-        modifier = Modifier.align(Alignment.End)
-      ) {
-        Icon(Icons.Filled.Add, "Add a meal")
       }
     }
   }
@@ -108,16 +110,18 @@ private fun ErrorState(){
 }
 
 @Composable
-private fun ContentState(meals: List<Meal>, contentPadding: PaddingValues){
+private fun ContentState(
+  meals: List<Meal>,
+  modifier: Modifier = Modifier
+){
+  var key = 0 // Allows to keep duplicates in overview
   LazyColumn(
-    modifier = Modifier
-      .fillMaxSize()
-      .padding(contentPadding),
-    contentPadding = PaddingValues(horizontal = 16.dp),
-    verticalArrangement = Arrangement.spacedBy(4.dp)
+    modifier = modifier.fillMaxSize(),
+    verticalArrangement = Arrangement.spacedBy(12.dp),
+    contentPadding = PaddingValues(bottom = 10.dp)
   ) {
-    items(meals, key = { it.id }){ meal ->
-      MealCard(
+    items(meals, key = { key++ }){ meal ->
+      MealCardOverview(
         meal = meal,
         onClick = {}
       )
@@ -127,22 +131,29 @@ private fun ContentState(meals: List<Meal>, contentPadding: PaddingValues){
 
 @Composable
 private fun DietRatingPanel(){
-  Card(modifier = Modifier
+  Card(
+    modifier = Modifier
     .fillMaxWidth()
-    .padding(8.dp)) {
-    Row(modifier = Modifier
-      .padding(2.dp),
-      horizontalArrangement = Arrangement.spacedBy(4.dp)){
-      Column(modifier = Modifier
-        .padding(2.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    .padding(horizontal = 16.dp)
+  ) {
+    Row(
+      modifier = Modifier
+      .fillMaxWidth()
+      .padding(horizontal = 16.dp, vertical = 12.dp),
+      horizontalArrangement = Arrangement.SpaceBetween,
+      verticalAlignment = Alignment.CenterVertically
+    ){
+      Column(
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+      ) {
         Text(
           text = stringResource(id = R.string.diet_rating),
-          fontSize = 20.sp,
+          fontSize = 16.sp,
         )
-        Row(modifier = Modifier
-          .padding(2.dp),
-          horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(
+          horizontalArrangement = Arrangement.spacedBy(4.dp),
+          verticalAlignment = Alignment.CenterVertically
+        ) {
           Image(
             painter = painterResource(id = R.drawable.calories),
             contentDescription = stringResource(id = R.string.calories),
@@ -175,19 +186,11 @@ private fun DietRatingPanel(){
           )
         }
       }
-      Spacer(modifier = Modifier.size(30.dp))
-      Box(
-        modifier = Modifier
-          .fillMaxWidth()
-          .align(Alignment.CenterVertically)
-      ) {
-        Text(
-          text = stringResource(id = R.string.hearth_eyes_emoji),
-          fontSize = 50.sp,
-          modifier = Modifier
-            .align(Alignment.Center)
-        )
-      }
+
+      Text(
+        text = stringResource(id = R.string.hearth_eyes_emoji),
+        fontSize = 40.sp // Adjusted size for the large emoji
+      )
     }
   }
 }

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
@@ -22,19 +23,32 @@ import androidx.compose.ui.unit.dp
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.domain.Meal
 import coil3.compose.AsyncImage
 import cz.cvut.fit.sevcivo2.and_semestral_project.R
+import cz.cvut.fit.sevcivo2.and_semestral_project.core.presentation.ui.theme.LightGrey
 
 @Composable
-fun MealCard(meal: Meal, onClick: () -> Unit){
+fun MealCardOverview(meal: Meal, onClick: () -> Unit){
   Card(
     modifier = Modifier
-      .clickable(onClick = onClick)
-      .border(
-        width = 1.dp,
-        color = MaterialTheme.colorScheme.tertiaryContainer,
-        shape = RoundedCornerShape(12.dp)
-      ),
-    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
+      .padding(horizontal = 16.dp)
+      .clickable(onClick = onClick),
   ){
+    MealListItem(
+      meal = meal,
+      modifier = Modifier.fillMaxWidth()
+    )
+  }
+}
+
+@Composable
+fun MealCardAdd(meal: Meal, onClick: () -> Unit) {
+  Card(
+    modifier = Modifier
+      .padding(horizontal = 16.dp)
+      .clickable(onClick = onClick),
+    colors = CardDefaults.cardColors(
+      containerColor = LightGrey
+    )
+  ) {
     MealListItem(
       meal = meal,
       modifier = Modifier.fillMaxWidth()
