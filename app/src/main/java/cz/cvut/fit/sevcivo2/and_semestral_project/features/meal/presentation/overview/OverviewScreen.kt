@@ -98,21 +98,17 @@ fun OverviewScreenContent(
 
 @Composable
 private fun EmptyState(){
-  Text(
-    text = "EMPTY STATE",
-    fontSize = 50.sp
-  )
 }
 
 @Composable
 private fun ErrorState(){
   Text(
-    text = "Error :("
+    text = stringResource(id = R.string.error)
   )
 }
 
 @Composable
-private fun ContentState(meals: ArrayList<Meal>, contentPadding: PaddingValues){
+private fun ContentState(meals: List<Meal>, contentPadding: PaddingValues){
   LazyColumn(
     modifier = Modifier
       .fillMaxSize()

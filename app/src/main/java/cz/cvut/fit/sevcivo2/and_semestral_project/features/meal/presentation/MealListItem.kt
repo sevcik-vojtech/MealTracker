@@ -56,40 +56,46 @@ fun MealListItem(meal: Meal, modifier: Modifier = Modifier){
       Text(text = meal.name)
       Row(
         modifier = modifier,){
-        if(meal.calories > 0){
+        if(meal.calories >= 100){
           Image(
             painter = painterResource(id = R.drawable.calories),
-            contentDescription = stringResource(id = R.string.calories)
+            contentDescription = stringResource(id = R.string.calories),
+            modifier = Modifier.size(20.dp)
           )
         }
-        if(meal.fiber > 0){
+        if(meal.fiber >= 100){
           Image(
             painter = painterResource(id = R.drawable.fiber),
-            contentDescription = stringResource(id = R.string.fiber)
+            contentDescription = stringResource(id = R.string.fiber),
+            modifier = Modifier.size(20.dp)
           )
         }
-        if(meal.alcohol > 0){
+        if(meal.alcohol >= 100){
           Image(
             painter = painterResource(id = R.drawable.alcohol),
-            contentDescription = stringResource(id = R.string.alcohol)
+            contentDescription = stringResource(id = R.string.alcohol),
+            modifier = Modifier.size(20.dp)
           )
         }
-        if(meal.protein > 0){
+        if(meal.protein >= 100){
           Image(
             painter = painterResource(id = R.drawable.protein),
-            contentDescription = stringResource(id = R.string.protein)
+            contentDescription = stringResource(id = R.string.protein),
+            modifier = Modifier.size(20.dp)
           )
         }
-        if(meal.sugar > 0){
+        if(meal.sugar >= 100){
           Image(
             painter = painterResource(id = R.drawable.sugar),
-            contentDescription = stringResource(id = R.string.sugar)
+            contentDescription = stringResource(id = R.string.sugar),
+            modifier = Modifier.size(20.dp)
           )
         }
-        if(meal.fat > 0){
+        if(meal.fat >= 100){
           Image(
             painter = painterResource(id = R.drawable.fat),
-            contentDescription = stringResource(id = R.string.fat)
+            contentDescription = stringResource(id = R.string.fat),
+            modifier = Modifier.size(20.dp)
           )
         }
       }

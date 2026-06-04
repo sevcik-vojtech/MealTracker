@@ -20,19 +20,18 @@ class AddViewModel(private val repository: MealRepository) : ViewModel() {
     viewModelScope.launch {
       // TODO should only get meals fitting the diet criteria?
       val results = repository.getMealsMock()
-      //Log.d("NUMBER_OF_MEALS:", results.meals.size.toString())
       if(results.isSuccess){
         cachedMeals = results.meals
         _screenStateStream.value = AddScreenState.Empty(
           query = "",
           recommended = filterMealsByNutrients(
             results.meals,
-            1000000,
-            1000000,
-            1000000,
-            10000000,
-            10000000,
-            10000000
+            1000,
+            1000,
+            1000,
+            1000,
+            1000,
+            1000
           )
         )
       }
@@ -52,12 +51,12 @@ class AddViewModel(private val repository: MealRepository) : ViewModel() {
     maxFat: Int
   ): List<Meal> {
     return meals.filter { meal ->
-      meal.calories < maxCalories &&
-              meal.fiber < maxFiber &&
-              meal.alcohol < maxAlcohol &&
-              meal.protein < maxProtein &&
-              meal.sugar < maxSugar &&
-              meal.fat < maxFat
+      meal.calories <= maxCalories &&
+              meal.fiber <= maxFiber &&
+              meal.alcohol <= maxAlcohol &&
+              meal.protein <= maxProtein &&
+              meal.sugar <= maxSugar &&
+              meal.fat <= maxFat
     }
   }
 

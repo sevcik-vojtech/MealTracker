@@ -1,6 +1,5 @@
 package cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.add
 
-import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -37,6 +36,7 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun AddScreen(
   onBackClick: () -> Unit,
+  onMealClick: (Meal) -> Unit,
   viewModel: AddViewModel = koinViewModel()
 ){
   val screenState by viewModel.screenStateStream.collectAsStateWithLifecycle()
@@ -44,6 +44,7 @@ fun AddScreen(
   AddScreenContent(
     screenState = screenState,
     onBackClick = onBackClick,
+    onMealClick = onMealClick,
     onQueryChange = viewModel::searchMeals
   )
 }
@@ -53,6 +54,7 @@ fun AddScreen(
 fun AddScreenContent(
   screenState: AddScreenState,
   onBackClick: () -> Unit,
+  onMealClick: (Meal) -> Unit,
   onQueryChange: (String) -> Unit,
 ){
   Scaffold(
@@ -87,11 +89,13 @@ fun AddScreenContent(
       is AddScreenState.Loading -> LoadingState()
       is AddScreenState.Empty -> EmptyState(
         screenState.recommended,
+        onMealClick,
         contentPadding
       )
       is AddScreenState.Error -> ErrorState()
       is AddScreenState.Content -> ContentState(
         screenState.meals,
+        onMealClick,
         contentPadding
       )
     }
@@ -111,9 +115,9 @@ private fun ErrorState(){
 @Composable
 private fun EmptyState(
   meals: List<Meal>,
+  onMealClick: (Meal) -> Unit,
   contentPadding: PaddingValues
 ){
-  //Log.d("NUMBER_OF_MEALS:", meals.size.toString())
   Card(modifier = Modifier
     .fillMaxWidth()
     .padding(8.dp)) {
@@ -132,7 +136,7 @@ private fun EmptyState(
         items(meals, key = { it.id }){ meal ->
           MealCard(
             meal = meal,
-            onClick = {  }
+            onClick = { onMealClick(meal) }
           )
         }
       }
@@ -143,6 +147,7 @@ private fun EmptyState(
 @Composable
 private fun ContentState(
   meals: List<Meal>,
+  onMealClick: (Meal) -> Unit,
   contentPadding: PaddingValues
   ){
   LazyColumn(
@@ -155,7 +160,7 @@ private fun ContentState(
     items(meals, key = { it.id }){ meal ->
       MealCard(
         meal = meal,
-        onClick = {  }
+        onClick = { onMealClick(meal) }
       )
     }
   }

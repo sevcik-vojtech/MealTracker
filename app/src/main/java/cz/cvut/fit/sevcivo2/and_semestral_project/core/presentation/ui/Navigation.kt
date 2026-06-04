@@ -10,6 +10,8 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.add.AddScreen
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.overview.OverviewScreen
+import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.overview.OverviewViewModel
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun Navigation(
@@ -25,11 +27,18 @@ fun Navigation(
       rememberViewModelStoreNavEntryDecorator(),
     ),
     entryProvider = entryProvider {
+      val overviewViewModel: OverviewViewModel = koinViewModel()
       entry<BackStackKey.Overview> {
-        OverviewScreen(onAddClick = { backStack.add(BackStackKey.AddMeal) })
+        OverviewScreen(
+          onAddClick = { backStack.add(BackStackKey.AddMeal) },
+          viewModel = overviewViewModel
+        )
       }
       entry<BackStackKey.AddMeal> {
-        AddScreen(onBackClick = { backStack.removeLastOrNull() })
+        AddScreen(
+          onBackClick = { backStack.removeLastOrNull() },
+          onMealClick = { overviewViewModel.addMeal(it) }
+        )
       }
       entry<BackStackKey.Profile> {
         // TODO
