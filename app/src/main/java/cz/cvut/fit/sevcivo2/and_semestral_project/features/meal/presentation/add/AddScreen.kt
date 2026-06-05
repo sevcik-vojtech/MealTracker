@@ -3,9 +3,11 @@ package cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.ad
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
@@ -22,15 +24,20 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import cz.cvut.fit.sevcivo2.and_semestral_project.R
+import cz.cvut.fit.sevcivo2.and_semestral_project.core.presentation.ui.theme.Grey
+import cz.cvut.fit.sevcivo2.and_semestral_project.core.presentation.ui.theme.GreyNeutral
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.domain.Meal
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.MealCardAdd
+import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.MealCardOverview
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -59,29 +66,45 @@ fun AddScreenContent(
 ){
   Scaffold(
     topBar = {
-      Column(modifier = Modifier
-        .padding(8.dp)
+      Column(
+        modifier = Modifier
+          .padding(12.dp)
       ) {
         TopAppBar(
-          navigationIcon = {
-            IconButton(onClick = onBackClick){
-              Icon(
-                painter = painterResource(R.drawable.back_button),
-                contentDescription = null
-              )
+          title = {
+            Column(
+              verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+              Row(
+                modifier = Modifier
+                  .fillMaxWidth()
+                  .padding(horizontal = 16.dp, vertical = 12.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+              ) {
+                Text(
+                  text = stringResource(id = R.string.add_title),
+                  fontSize = 30.sp
+                )
+                IconButton(onClick = onBackClick){
+                  Icon(
+                    painter = painterResource(R.drawable.back_button),
+                    contentDescription = null,
+                    modifier = Modifier.size(20.dp)
+                  )
+                }
+              }
             }
           },
-          title = {
-            SearchTopBarContent(
-              query = screenState.query,
-              onQueryChange = onQueryChange,
-            )
-          },
-          colors = TopAppBarDefaults.topAppBarColors(
+          /*colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.primaryContainer
-          )
+          )*/
         )
-        HorizontalDivider(color = MaterialTheme.colorScheme.onTertiary)
+        SearchTopBarContent(
+          query = screenState.query,
+          onQueryChange = onQueryChange,
+        )
+        HorizontalDivider(color = Color.Black)
       }
     }
   ) { contentPadding ->
@@ -122,15 +145,15 @@ private fun EmptyState(
     .fillMaxWidth()
     .padding(8.dp)) {
     Column(modifier = Modifier
-      .fillMaxSize()
+      .fillMaxWidth()
       .padding(contentPadding)
     ) {
       Text(text = stringResource(R.string.meal_suggestions_title))
       LazyColumn(
         modifier = Modifier
-          .fillMaxSize()
+          .fillMaxWidth()
           .padding(contentPadding),
-        contentPadding = PaddingValues(horizontal = 16.dp),
+        contentPadding = PaddingValues(horizontal = 8.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp)
       ) {
         items(meals, key = { it.id }){ meal ->
@@ -158,7 +181,7 @@ private fun ContentState(
     verticalArrangement = Arrangement.spacedBy(4.dp)
   ) {
     items(meals, key = { it.id }){ meal ->
-      MealCardAdd(
+      MealCardOverview(
         meal = meal,
         onClick = { onMealClick(meal) }
       )
@@ -179,7 +202,7 @@ private fun SearchTopBarContent(
       Text(
         text = stringResource(R.string.search_preview),
         style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onTertiary,
+        color = GreyNeutral,
       )
     },
     colors = TextFieldDefaults.colors(
