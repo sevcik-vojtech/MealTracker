@@ -13,9 +13,9 @@ import java.util.Date
 class ProfileViewModel : ViewModel() {
   private val _screenStateStream = MutableStateFlow<ProfileScreenState>(
     ProfileScreenState.Empty(
-      null,
-      null,
-      null,
+      "",
+      "",
+      "",
       null,
       null,
       null,
@@ -38,43 +38,43 @@ class ProfileViewModel : ViewModel() {
     }
   }
 
-  fun setWeight(weight: Double?) { _screenStateStream.value.weight = weight }
-  fun setHeight(height: Double?) { _screenStateStream.value.height = height }
-  fun setAge(age: Int?) { _screenStateStream.value.age = age }
+  fun setWeight(weight: Double) {
+    if(_screenStateStream.value is ProfileScreenState.Content){
+      (_screenStateStream.value as ProfileScreenState.Content).weight = weight
+    }
+  }
+  fun setHeight(height: Double) {
+    if(_screenStateStream.value is ProfileScreenState.Content){
+      (_screenStateStream.value as ProfileScreenState.Content).height = height
+    }
+  }
+  fun setAge(age: Int) {
+    if(_screenStateStream.value is ProfileScreenState.Content){
+      (_screenStateStream.value as ProfileScreenState.Content).age = age
+    }
+  }
   fun setPhysique(physique: Physique?) { _screenStateStream.value.physique = physique }
   fun setActivityIntensity(activity: ActivityIntensity?) { _screenStateStream.value.activityIntensity = activity }
   fun setGoal(goal: Goal?) { _screenStateStream.value.goal = goal }
 }
 
 sealed interface ProfileScreenState{
-  var weight: Double?
-  var height: Double?
-  var age: Int?
-  var physique: Physique?
-  var activityIntensity: ActivityIntensity?
-  var goal: Goal?
-
-  /*
-    Attributes of the content state aren't supposed to be nullable,
-    however I haven't found a way to not make them the same as in the
-    empty state without causing the setters to explode in size
-  */
   data class Content(
-    override var weight: Double?,
-    override var height: Double?,
-    override var age: Int?,
-    override var physique: Physique?,
-    override var activityIntensity: ActivityIntensity?,
-    override var goal: Goal?,
+    var weight: Double,
+    var height: Double,
+    var age: Int,
+    var physique: Physique,
+    var activityIntensity: ActivityIntensity,
+    var goal: Goal,
     ) : ProfileScreenState
 
   data class Empty(
-    override var weight: Double?,
-    override var height: Double?,
-    override var age: Int?,
-    override var physique: Physique?,
-    override var activityIntensity: ActivityIntensity?,
-    override var goal: Goal?,
+    var weight: String,
+    var height: String,
+    var age: String,
+    var physique: Physique?,
+    var activityIntensity: ActivityIntensity?,
+    var goal: Goal?,
   ) : ProfileScreenState
 
   enum class Physique(val displayName: String) {
