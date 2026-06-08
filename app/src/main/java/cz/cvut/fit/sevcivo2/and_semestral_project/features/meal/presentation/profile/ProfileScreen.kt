@@ -1,6 +1,9 @@
 package cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.profile
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
@@ -10,9 +13,17 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -21,6 +32,9 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -35,6 +49,7 @@ import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.pro
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.profile.ProfileScreenState.Physique
 import org.koin.androidx.compose.koinViewModel
 import java.text.SimpleDateFormat
+import java.time.LocalDate
 import java.util.Date
 import java.util.Locale
 
@@ -67,18 +82,13 @@ fun ProfileViewModelContent(
     when(screenState) {
       is ProfileScreenState.Empty -> EmptyState(
         viewModel,
-        screenState.weight,
-        screenState.height,
-        screenState.dateOfBirth,
-        screenState.physique,
-        screenState.activityIntensity,
-        screenState.goal,
+        screenState,
         contentPadding
       )
       is ProfileScreenState.Content -> ContentState(
         screenState.weight,
         screenState.height,
-        screenState.dateOfBirth,
+        screenState.age,
         screenState.physique,
         screenState.activityIntensity,
         screenState.goal,
@@ -88,16 +98,10 @@ fun ProfileViewModelContent(
   }
 }
 
-
 @Composable
 fun EmptyState(
   viewModel: ProfileViewModel,
-  weight: Double?,
-  height: Double?,
-  dateOfBirth: Date?,
-  physique: Physique?,
-  activityIntensity: ActivityIntensity?,
-  goal: Goal?,
+  screenState: ProfileScreenState,
   contentPadding: PaddingValues
 ){
   Column(
@@ -108,55 +112,192 @@ fun EmptyState(
       verticalAlignment = Alignment.CenterVertically
     ) {
       Text(stringResource(id = R.string.weight))
-      TextField(
-        value = weight?.toString() ?: "",
-        onValueChange = { text: String -> viewModel.setWeight(text.toDoubleOrNull()) },
-        colors = TextFieldDefaults.colors(
-          focusedContainerColor = Color.Black,
-          unfocusedContainerColor = GreyNeutral,
-          focusedIndicatorColor = Color.Black,
-          unfocusedIndicatorColor = GreyNeutral,
-          focusedTextColor = Color.Black,
-        ),
-        textStyle = MaterialTheme.typography.bodyMedium,
+      AttributeTextField(
+        text = screenState.weight.toString(),
+        onQueryChange = {text -> viewModel.setWeight(text.toDoubleOrNull()) }
       )
     }
     Row(
       verticalAlignment = Alignment.CenterVertically
     ) {
       Text(stringResource(id = R.string.height))
-      TextField(
-        value = height?.toString() ?: "",
-        onValueChange = { text: String -> viewModel.setHeight(text.toDoubleOrNull()) },
-        colors = TextFieldDefaults.colors(
-          focusedContainerColor = Color.Black,
-          unfocusedContainerColor = GreyNeutral,
-          focusedIndicatorColor = Color.Black,
-          unfocusedIndicatorColor = GreyNeutral,
-          focusedTextColor = Color.Black,
-        ),
-        textStyle = MaterialTheme.typography.bodyMedium,
+      AttributeTextField(
+        text = screenState.height.toString(),
+        onQueryChange = {text -> viewModel.setHeight(text.toDoubleOrNull()) }
       )
     }
     Row(
       verticalAlignment = Alignment.CenterVertically
     ) {
-      Text(stringResource(id = R.string.date_of_birth))
+      Text(stringResource(id = R.string.age))
+      AttributeTextField(
+        text = screenState.age.toString(),
+        onQueryChange = {text -> viewModel.setAge(text.toIntOrNull()) }
+      )
     }
     Row(
       verticalAlignment = Alignment.CenterVertically
     ) {
       Text(stringResource(id = R.string.physique))
+      PhysiqueDropdown(viewModel)
     }
     Row(
       verticalAlignment = Alignment.CenterVertically
     ) {
       Text(stringResource(id = R.string.activity))
+      ActivityDropdown(viewModel)
     }
     Row(
       verticalAlignment = Alignment.CenterVertically
     ) {
       Text(stringResource(id = R.string.goal))
+      GoalDropdown(viewModel)
+    }
+    Button(
+      onClick = {
+        if(screenState.weight != null && screenState.height != null && screenState.age != null &&
+          screenState.physique != null && screenState.activityIntensity != null && screenState.goal != null){
+          viewModel.setContent(
+            screenState.weight!!,
+            screenState.height!!,
+            screenState.age!!,
+            screenState.physique!!,
+            screenState.activityIntensity!!,
+            screenState.goal!!)
+        }
+      },
+    ) {
+      Text(stringResource(R.string.profile_fillout_button))
+    }
+  }
+}
+
+@Composable
+private fun AttributeTextField(
+  text: String,
+  onQueryChange: (String) -> Unit,
+) {
+  TextField(
+    modifier = Modifier.fillMaxWidth(),
+    value = text,
+    onValueChange = onQueryChange,
+    placeholder = {
+      Text(
+        text = stringResource(R.string.weight),
+        style = MaterialTheme.typography.bodySmall,
+        color = GreyNeutral,
+      )
+    },
+    textStyle = MaterialTheme.typography.bodyMedium,
+  )
+}
+
+@Composable
+fun PhysiqueDropdown(viewModel: ProfileViewModel) {
+  var expanded by remember { mutableStateOf(false) }
+  Box(
+    modifier = Modifier
+      .padding(16.dp)
+  ) {
+    IconButton(onClick = { expanded = !expanded }) {
+      Icon(Icons.Default.MoreVert, contentDescription = "More options")
+    }
+    DropdownMenu(
+      expanded = expanded,
+      onDismissRequest = { expanded = false }
+    ) {
+      DropdownMenuItem(
+        text = { Text(Physique.MASCULINE.displayName) },
+        onClick = {
+          viewModel.setPhysique(Physique.MASCULINE)
+          expanded = false
+        }
+      )
+      DropdownMenuItem(
+        text = { Text(Physique.FEMININE.displayName) },
+        onClick = {
+          viewModel.setPhysique(Physique.FEMININE)
+          expanded = false
+        }
+      )
+    }
+  }
+}
+
+@Composable
+fun ActivityDropdown(viewModel: ProfileViewModel) {
+  var expanded by remember { mutableStateOf(false) }
+  Box(
+    modifier = Modifier
+      .padding(16.dp)
+  ) {
+    IconButton(onClick = { expanded = !expanded }) {
+      Icon(Icons.Default.MoreVert, contentDescription = "More options")
+    }
+    DropdownMenu(
+      expanded = expanded,
+      onDismissRequest = { expanded = false }
+    ) {
+      DropdownMenuItem(
+        text = { Text(ActivityIntensity.ATHLETE.displayName) },
+        onClick = {
+          viewModel.setActivityIntensity(ActivityIntensity.ATHLETE)
+          expanded = false
+        }
+      )
+      DropdownMenuItem(
+        text = { Text(ActivityIntensity.ACTIVE.displayName) },
+        onClick = {
+          viewModel.setActivityIntensity(ActivityIntensity.ACTIVE)
+          expanded = false
+        }
+      )
+      DropdownMenuItem(
+        text = { Text(ActivityIntensity.INACTIVE.displayName) },
+        onClick = {
+          viewModel.setActivityIntensity(ActivityIntensity.INACTIVE)
+          expanded = false
+        }
+      )
+    }
+  }
+}
+
+@Composable
+fun GoalDropdown(viewModel: ProfileViewModel) {
+  var expanded by remember { mutableStateOf(false) }
+  Box(
+    modifier = Modifier
+      .padding(16.dp)
+  ) {
+    IconButton(onClick = { expanded = !expanded }) {
+      Icon(Icons.Default.MoreVert, contentDescription = "More options")
+    }
+    DropdownMenu(
+      expanded = expanded,
+      onDismissRequest = { expanded = false }
+    ) {
+      DropdownMenuItem(
+        text = { Text(Goal.LOOSE_WEIGHT.displayName) },
+        onClick = {
+          viewModel.setGoal(Goal.LOOSE_WEIGHT)
+          expanded = false
+        }
+      )
+      DropdownMenuItem(
+        text = { Text(Goal.GAIN_MUSCLE.displayName) },
+        onClick = {
+          viewModel.setGoal(Goal.GAIN_MUSCLE)
+          expanded = false
+        }
+      )
+      DropdownMenuItem(
+        text = { Text(Goal.MAINTAIN_PHYSIQUE.displayName) },
+        onClick = {
+          viewModel.setGoal(Goal.MAINTAIN_PHYSIQUE)
+          expanded = false
+        }
+      )
     }
   }
 }
@@ -165,13 +306,12 @@ fun EmptyState(
 fun ContentState(
   weight: Double?,
   height: Double?,
-  dateOfBirth: Date?,
+  age: Int?,
   physique: Physique?,
   activityIntensity: ActivityIntensity?,
   goal: Goal?,
   contentPadding: PaddingValues,
 ){
-  val dateFormatter = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
   val numberFormatter = java.text.DecimalFormat("#.0 kg").apply {
     decimalFormatSymbols = java.text.DecimalFormatSymbols.getInstance().apply {
       decimalSeparator = '.'
@@ -180,7 +320,6 @@ fun ContentState(
 
   val formattedWeight = numberFormatter.format(weight)
   val formattedHeight = numberFormatter.format(height).replace(" kg", " cm") // reuse formatter for height
-  val formattedDate = dateFormatter.format(dateOfBirth)
   val formattedPhysique = physique?.displayName
   val formattedActivityIntensity = activityIntensity?.displayName
   val formattedGoal = goal?.displayName
@@ -226,7 +365,7 @@ fun ContentState(
         ) {
           Text(text = "Date of birth:")
           //Spacer(modifier = Modifier.height(4.dp))
-          Text(text = formattedDate)
+          Text(text = age.toString())
         }
       }
     }

@@ -7,6 +7,7 @@ import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.pro
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import java.time.LocalDate
 import java.util.Date
 
 class ProfileViewModel : ViewModel() {
@@ -25,21 +26,21 @@ class ProfileViewModel : ViewModel() {
   fun setContent(
     weight: Double,
     height: Double,
-    dateOfBirth: Date,
+    age: Int,
     physique: Physique,
     activityIntensity: ActivityIntensity,
     goal: Goal,
   ){
     _screenStateStream.update{
       ProfileScreenState.Content(
-        weight, height, dateOfBirth, physique, activityIntensity, goal
+        weight, height, age, physique, activityIntensity, goal
       )
     }
   }
 
   fun setWeight(weight: Double?) { _screenStateStream.value.weight = weight }
   fun setHeight(height: Double?) { _screenStateStream.value.height = height }
-  fun setDateOfBirth(date: Date?) { _screenStateStream.value.dateOfBirth = date }
+  fun setAge(age: Int?) { _screenStateStream.value.age = age }
   fun setPhysique(physique: Physique?) { _screenStateStream.value.physique = physique }
   fun setActivityIntensity(activity: ActivityIntensity?) { _screenStateStream.value.activityIntensity = activity }
   fun setGoal(goal: Goal?) { _screenStateStream.value.goal = goal }
@@ -48,7 +49,7 @@ class ProfileViewModel : ViewModel() {
 sealed interface ProfileScreenState{
   var weight: Double?
   var height: Double?
-  var dateOfBirth: Date?
+  var age: Int?
   var physique: Physique?
   var activityIntensity: ActivityIntensity?
   var goal: Goal?
@@ -61,7 +62,7 @@ sealed interface ProfileScreenState{
   data class Content(
     override var weight: Double?,
     override var height: Double?,
-    override var dateOfBirth: Date?,
+    override var age: Int?,
     override var physique: Physique?,
     override var activityIntensity: ActivityIntensity?,
     override var goal: Goal?,
@@ -70,7 +71,7 @@ sealed interface ProfileScreenState{
   data class Empty(
     override var weight: Double?,
     override var height: Double?,
-    override var dateOfBirth: Date?,
+    override var age: Int?,
     override var physique: Physique?,
     override var activityIntensity: ActivityIntensity?,
     override var goal: Goal?,
