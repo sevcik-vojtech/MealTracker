@@ -72,55 +72,53 @@ fun AddScreenContent(
       ) {
         TopAppBar(
           title = {
-            Column(
-              verticalArrangement = Arrangement.spacedBy(8.dp)
+            Row(
+              modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+              horizontalArrangement = Arrangement.SpaceBetween,
+              verticalAlignment = Alignment.CenterVertically
             ) {
-              Row(
-                modifier = Modifier
-                  .fillMaxWidth()
-                  .padding(horizontal = 16.dp, vertical = 12.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-              ) {
-                Text(
-                  text = stringResource(id = R.string.add_title),
-                  fontSize = 30.sp
+              Text(
+                text = stringResource(id = R.string.add_title),
+                fontSize = 30.sp
+              )
+              IconButton(onClick = onBackClick){
+                Icon(
+                  painter = painterResource(R.drawable.back_button),
+                  contentDescription = null,
+                  modifier = Modifier.size(20.dp)
                 )
-                IconButton(onClick = onBackClick){
-                  Icon(
-                    painter = painterResource(R.drawable.back_button),
-                    contentDescription = null,
-                    modifier = Modifier.size(20.dp)
-                  )
-                }
               }
             }
-          },
-          /*colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer
-          )*/
+          }
         )
-        SearchTopBarContent(
-          query = screenState.query,
-          onQueryChange = onQueryChange,
-        )
-        HorizontalDivider(color = Color.Black)
       }
     }
   ) { contentPadding ->
-    when (screenState){
-      is AddScreenState.Loading -> LoadingState()
-      is AddScreenState.Empty -> EmptyState(
-        screenState.recommended,
-        onMealClick,
-        contentPadding
+    Column(
+      modifier = Modifier
+        .fillMaxSize()
+        .padding(contentPadding),
+    ){
+      SearchTopBarContent(
+        query = screenState.query,
+        onQueryChange = onQueryChange,
       )
-      is AddScreenState.Error -> ErrorState()
-      is AddScreenState.Content -> ContentState(
-        screenState.meals,
-        onMealClick,
-        contentPadding
-      )
+      HorizontalDivider(color = Color.Black)
+
+      when (screenState){
+        is AddScreenState.Loading -> LoadingState()
+        is AddScreenState.Empty -> EmptyState(
+          screenState.recommended,
+          onMealClick
+        )
+        is AddScreenState.Error -> ErrorState()
+        is AddScreenState.Content -> ContentState(
+          screenState.meals,
+          onMealClick
+        )
+      }
     }
   }
 }
@@ -139,21 +137,20 @@ private fun ErrorState(){
 private fun EmptyState(
   meals: List<Meal>,
   onMealClick: (Meal) -> Unit,
-  contentPadding: PaddingValues
 ){
   Card(modifier = Modifier
-    .fillMaxWidth()
-    .padding(8.dp)) {
+    .fillMaxSize()
+    .padding(12.dp)) {
     Column(modifier = Modifier
       .fillMaxWidth()
-      .padding(contentPadding)
+      .padding(8.dp),
+      verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
       Text(text = stringResource(R.string.meal_suggestions_title))
       LazyColumn(
         modifier = Modifier
-          .fillMaxWidth()
-          .padding(contentPadding),
-        contentPadding = PaddingValues(horizontal = 8.dp),
+          .fillMaxWidth(),
+        contentPadding = PaddingValues(horizontal = 0.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp)
       ) {
         items(meals, key = { it.id }){ meal ->
@@ -170,13 +167,11 @@ private fun EmptyState(
 @Composable
 private fun ContentState(
   meals: List<Meal>,
-  onMealClick: (Meal) -> Unit,
-  contentPadding: PaddingValues
+  onMealClick: (Meal) -> Unit
   ){
   LazyColumn(
     modifier = Modifier
-      .fillMaxSize()
-      .padding(contentPadding),
+      .fillMaxSize(),
     contentPadding = PaddingValues(horizontal = 16.dp),
     verticalArrangement = Arrangement.spacedBy(4.dp)
   ) {
@@ -210,7 +205,7 @@ private fun SearchTopBarContent(
       unfocusedContainerColor = Color.Transparent,
       focusedIndicatorColor = Color.Transparent,
       unfocusedIndicatorColor = Color.Transparent,
-      focusedTextColor = MaterialTheme.colorScheme.onPrimary,
+      focusedTextColor = Color.Black,
     ),
     textStyle = MaterialTheme.typography.bodyMedium,
   )
