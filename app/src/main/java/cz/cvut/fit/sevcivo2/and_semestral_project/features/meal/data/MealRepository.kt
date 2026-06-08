@@ -3,7 +3,6 @@ package cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.data
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.domain.Meal
 
 class MealRepository {
-  // MockUp
   suspend fun getMealsMock() : MealResult{
     return MealResult(
       arrayListOf(

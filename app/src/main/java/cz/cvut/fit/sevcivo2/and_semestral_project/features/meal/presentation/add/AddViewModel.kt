@@ -1,6 +1,5 @@
 package cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.add
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.data.MealRepository

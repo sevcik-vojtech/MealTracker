@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -101,12 +102,17 @@ fun AddScreenContent(
         .fillMaxSize()
         .padding(contentPadding),
     ){
-      SearchTopBarContent(
-        query = screenState.query,
-        onQueryChange = onQueryChange,
-      )
-      HorizontalDivider(color = Color.Black)
-
+      Column(
+        modifier = Modifier
+          .fillMaxWidth()
+          .padding(start = 12.dp, end = 12.dp)
+      ){
+        SearchTopBarContent(
+          query = screenState.query,
+          onQueryChange = onQueryChange,
+        )
+        HorizontalDivider(color = Color.Black)
+      }
       when (screenState){
         is AddScreenState.Loading -> LoadingState()
         is AddScreenState.Empty -> EmptyState(
@@ -139,18 +145,23 @@ private fun EmptyState(
   onMealClick: (Meal) -> Unit,
 ){
   Card(modifier = Modifier
-    .fillMaxSize()
-    .padding(12.dp)) {
+    .fillMaxWidth()
+    .heightIn(max = 500.dp)
+    .padding(12.dp)
+  ) {
     Column(modifier = Modifier
       .fillMaxWidth()
-      .padding(8.dp),
+      .padding(8.dp, bottom = 12.dp),
       verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-      Text(text = stringResource(R.string.meal_suggestions_title))
+      Text(
+        text = stringResource(R.string.meal_suggestions_title),
+        modifier = Modifier.padding(4.dp)
+      )
       LazyColumn(
         modifier = Modifier
-          .fillMaxWidth(),
-        contentPadding = PaddingValues(horizontal = 0.dp),
+          .fillMaxWidth()
+          .weight(1f, fill = false),
         verticalArrangement = Arrangement.spacedBy(4.dp)
       ) {
         items(meals, key = { it.id }){ meal ->

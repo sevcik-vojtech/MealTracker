@@ -14,7 +14,6 @@ class OverviewViewModel() : ViewModel() {
   val screenStateStream get() = _screenStateStream.asStateFlow()
 
   fun addMeal(meal: Meal) {
-    Log.d("addMeal_called", "")
     _screenStateStream.update { currentState ->
       when (currentState) {
         is OverviewScreenState.Content -> {

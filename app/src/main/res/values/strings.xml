@@ -13,5 +13,11 @@
     <string name="meal_suggestions_title">Hungry?</string>
     <string name="search_preview">Search</string>
     <string name="error">Error :(</string>
+    <string name="weight">Weight: </string>
+    <string name="height">Height: </string>
+    <string name="date_of_birth">Date of birth: </string>
+    <string name="physique">Physique: </string>
+    <string name="activity">Activity intensity: </string>
+    <string name="goal">Goal: </string>
     <string name="profile_title">Profile</string>
 </resources>
