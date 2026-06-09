@@ -38,24 +38,98 @@ class ProfileViewModel : ViewModel() {
     }
   }
 
+  /*
+    Lada Vagner would personally throw me out of the school
+    if he saw this, to punish myself, I will not have virzinko today :(
+  */
+
+
   fun setWeight(weight: Double) {
     if(_screenStateStream.value is ProfileScreenState.Content){
       (_screenStateStream.value as ProfileScreenState.Content).weight = weight
     }
   }
+
+  fun setWeight(weight: String) {
+    _screenStateStream.update {
+      ProfileScreenState.Empty(
+        weight,
+        (_screenStateStream.value as ProfileScreenState.Empty).height,
+        (_screenStateStream.value as ProfileScreenState.Empty).age,
+        (_screenStateStream.value as ProfileScreenState.Empty).physique,
+        (_screenStateStream.value as ProfileScreenState.Empty).activityIntensity,
+        (_screenStateStream.value as ProfileScreenState.Empty).goal
+      )
+    }
+  }
+
   fun setHeight(height: Double) {
     if(_screenStateStream.value is ProfileScreenState.Content){
       (_screenStateStream.value as ProfileScreenState.Content).height = height
     }
   }
+
+  fun setHeight(height: String) {
+    _screenStateStream.update {
+      ProfileScreenState.Empty(
+        (_screenStateStream.value as ProfileScreenState.Empty).weight,
+        height,
+        (_screenStateStream.value as ProfileScreenState.Empty).age,
+        (_screenStateStream.value as ProfileScreenState.Empty).physique,
+        (_screenStateStream.value as ProfileScreenState.Empty).activityIntensity,
+        (_screenStateStream.value as ProfileScreenState.Empty).goal
+      )
+    }
+  }
+
   fun setAge(age: Int) {
     if(_screenStateStream.value is ProfileScreenState.Content){
       (_screenStateStream.value as ProfileScreenState.Content).age = age
     }
   }
-  fun setPhysique(physique: Physique?) { _screenStateStream.value.physique = physique }
-  fun setActivityIntensity(activity: ActivityIntensity?) { _screenStateStream.value.activityIntensity = activity }
-  fun setGoal(goal: Goal?) { _screenStateStream.value.goal = goal }
+
+  fun setAge(age: String) {
+    _screenStateStream.update {
+      ProfileScreenState.Empty(
+        (_screenStateStream.value as ProfileScreenState.Empty).weight,
+        (_screenStateStream.value as ProfileScreenState.Empty).height,
+        age,
+        (_screenStateStream.value as ProfileScreenState.Empty).physique,
+        (_screenStateStream.value as ProfileScreenState.Empty).activityIntensity,
+        (_screenStateStream.value as ProfileScreenState.Empty).goal
+      )
+    }
+  }
+
+  fun setPhysique(physique: Physique?) {
+    if(_screenStateStream.value is ProfileScreenState.Empty){
+      (_screenStateStream.value as ProfileScreenState.Empty).physique = physique
+    }
+    else if(_screenStateStream.value is ProfileScreenState.Content &&
+      physique != null){
+      (_screenStateStream.value as ProfileScreenState.Content).physique = physique
+    }
+  }
+
+  fun setActivityIntensity(activity: ActivityIntensity?) {
+    if(_screenStateStream.value is ProfileScreenState.Empty){
+      (_screenStateStream.value as ProfileScreenState.Empty).activityIntensity = activity
+    }
+    else if(_screenStateStream.value is ProfileScreenState.Content &&
+      activity != null){
+      (_screenStateStream.value as ProfileScreenState.Content).activityIntensity = activity
+    }
+  }
+
+  fun setGoal(goal: Goal?) {
+    if(_screenStateStream.value is ProfileScreenState.Empty) {
+      (_screenStateStream.value as ProfileScreenState.Empty).goal = goal
+    }
+    else if(_screenStateStream.value is ProfileScreenState.Content &&
+      goal != null) {
+      (_screenStateStream.value as ProfileScreenState.Content).goal = goal
+    }
+  }
 }
 
 sealed interface ProfileScreenState{

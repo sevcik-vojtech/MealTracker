@@ -104,78 +104,86 @@ fun EmptyState(
   screenState: ProfileScreenState,
   contentPadding: PaddingValues
 ){
-  Column(
-    modifier = Modifier
-      .padding(contentPadding)
-  ) {
-    Row(
-      verticalAlignment = Alignment.CenterVertically
+  if(screenState is ProfileScreenState.Empty){
+    Column(
+      modifier = Modifier
+        .padding(contentPadding)
     ) {
-      Text(stringResource(id = R.string.weight))
-      AttributeTextField(
-        text = screenState.weight.toString(),
-        onQueryChange = {text -> viewModel.setWeight(text.toDoubleOrNull()) }
-      )
-    }
-    Row(
-      verticalAlignment = Alignment.CenterVertically
-    ) {
-      Text(stringResource(id = R.string.height))
-      AttributeTextField(
-        text = screenState.height.toString(),
-        onQueryChange = {text -> viewModel.setHeight(text.toDoubleOrNull()) }
-      )
-    }
-    Row(
-      verticalAlignment = Alignment.CenterVertically
-    ) {
-      Text(stringResource(id = R.string.age))
-      AttributeTextField(
-        text = screenState.age.toString(),
-        onQueryChange = {text -> viewModel.setAge(text.toIntOrNull()) }
-      )
-    }
-    Row(
-      verticalAlignment = Alignment.CenterVertically
-    ) {
-      Text(stringResource(id = R.string.physique))
-      PhysiqueDropdown(viewModel)
-    }
-    Row(
-      verticalAlignment = Alignment.CenterVertically
-    ) {
-      Text(stringResource(id = R.string.activity))
-      ActivityDropdown(viewModel)
-    }
-    Row(
-      verticalAlignment = Alignment.CenterVertically
-    ) {
-      Text(stringResource(id = R.string.goal))
-      GoalDropdown(viewModel)
-    }
-    Button(
-      onClick = {
-        if(screenState.weight != null && screenState.height != null && screenState.age != null &&
-          screenState.physique != null && screenState.activityIntensity != null && screenState.goal != null){
-          viewModel.setContent(
-            screenState.weight!!,
-            screenState.height!!,
-            screenState.age!!,
-            screenState.physique!!,
-            screenState.activityIntensity!!,
-            screenState.goal!!)
-        }
-      },
-    ) {
-      Text(stringResource(R.string.profile_fillout_button))
+      Row(
+        verticalAlignment = Alignment.CenterVertically
+      ) {
+        Text(stringResource(id = R.string.weight))
+        AttributeTextField(
+          text = screenState.weight,
+          onQueryChange = viewModel::setWeight
+        )
+      }
+      Row(
+        verticalAlignment = Alignment.CenterVertically
+      ) {
+        Text(stringResource(id = R.string.height))
+        AttributeTextField(
+          text = screenState.height,
+          onQueryChange = viewModel::setHeight
+        )
+      }
+      Row(
+        verticalAlignment = Alignment.CenterVertically
+      ) {
+        Text(stringResource(id = R.string.age))
+        AttributeTextField(
+          text = screenState.age,
+          onQueryChange = viewModel::setAge
+        )
+      }
+      Row(
+        verticalAlignment = Alignment.CenterVertically
+      ) {
+        Text(stringResource(id = R.string.physique))
+        PhysiqueDropdown(viewModel)
+      }
+      Row(
+        verticalAlignment = Alignment.CenterVertically
+      ) {
+        Text(stringResource(id = R.string.activity))
+        ActivityDropdown(viewModel)
+      }
+      Row(
+        verticalAlignment = Alignment.CenterVertically
+      ) {
+        Text(stringResource(id = R.string.goal))
+        GoalDropdown(viewModel)
+      }
+      Button(
+        onClick = {
+          if(screenState.weight.toDoubleOrNull() != null &&
+            screenState.height.toDoubleOrNull() != null &&
+            screenState.age.toIntOrNull() != null &&
+            screenState.physique != null &&
+            screenState.activityIntensity != null &&
+            screenState.goal != null){
+            viewModel.setContent(
+              screenState.weight.toDoubleOrNull()!!,
+              screenState.height.toDoubleOrNull()!!,
+              screenState.age.toIntOrNull()!!,
+              screenState.physique!!,
+              screenState.activityIntensity!!,
+              screenState.goal!!)
+          }
+        },
+      ) {
+        Text(stringResource(R.string.profile_fillout_button))
+      }
     }
   }
+
 }
 
 @Composable
 private fun AttributeTextField(
   text: String,
   onQueryChange: (String) -> Unit,
+  placeholder: String = ""
 ) {
   TextField(
     modifier = Modifier.fillMaxWidth(),
@@ -183,7 +191,7 @@ private fun AttributeTextField(
     onValueChange = onQueryChange,
     placeholder = {
       Text(
-        text = stringResource(R.string.weight),
+        text = placeholder,
         style = MaterialTheme.typography.bodySmall,
         color = GreyNeutral,
       )
@@ -347,9 +355,8 @@ fun ContentState(
           modifier = Modifier.padding(16.dp),
           verticalArrangement = Arrangement.Center
         ) {
-          Text(text = "Weight: $formattedWeight")
-          //Spacer(modifier = Modifier.height(4.dp))
-          Text(text = "Height: $formattedHeight")
+          Text(text = stringResource(R.string.weight) + "$formattedWeight")
+          Text(text = stringResource(R.string.height) + "$formattedHeight")
         }
       }
 
@@ -363,8 +370,7 @@ fun ContentState(
           modifier = Modifier.padding(16.dp),
           verticalArrangement = Arrangement.Center
         ) {
-          Text(text = "Date of birth:")
-          //Spacer(modifier = Modifier.height(4.dp))
+          Text(text = stringResource(R.string.age))
           Text(text = age.toString())
         }
       }
@@ -382,12 +388,9 @@ fun ContentState(
           .fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally
       ) {
-        // Labels are not bold in the original image.
-        Text(text = "Physique: $formattedPhysique")
-        //Spacer(modifier = Modifier.height(8.dp))
-        Text(text = "Activity intensity: $formattedActivityIntensity")
-        //Spacer(modifier = Modifier.height(8.dp))
-        Text(text = "Goal: $formattedGoal")
+        Text(text = stringResource(R.string.physique) + "$formattedPhysique")
+        Text(text = stringResource(R.string.activity) + "$formattedActivityIntensity")
+        Text(text = stringResource(R.string.goal) + "$formattedGoal")
       }
     }
   }
