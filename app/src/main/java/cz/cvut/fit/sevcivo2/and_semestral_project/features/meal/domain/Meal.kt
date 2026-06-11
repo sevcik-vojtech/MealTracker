@@ -8,11 +8,11 @@ import androidx.room.Entity
 data class Meal(
   val id: Long,
   val name: String,
-  val calories: Int,
-  val fiber: Int,
-  val alcohol: Int,
-  val protein: Int,
-  val sugar: Int,
-  val fat: Int,
+  val calories: Double,
+  val fiber: Double,
+  val alcohol: Double,
+  val protein: Double,
+  val sugar: Double,
+  val fat: Double,
   val image: String
 )

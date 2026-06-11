@@ -21,6 +21,52 @@ class ProfileViewModel : ViewModel() {
   )
   val screenStateStream get() = _screenStateStream.asStateFlow()
 
+  /*
+    Getters return null if the user hasn't given their profile info yet
+  */
+
+  fun getWeight() : Double? {
+    if(_screenStateStream.value is ProfileScreenState.Content){
+      return (_screenStateStream.value as ProfileScreenState.Content).weight
+    }
+    return null
+  }
+
+  fun getHeight() : Double? {
+    if(_screenStateStream.value is ProfileScreenState.Content){
+      return (_screenStateStream.value as ProfileScreenState.Content).height
+    }
+    return null
+  }
+
+  fun getAge() : Int? {
+    if(_screenStateStream.value is ProfileScreenState.Content){
+      return (_screenStateStream.value as ProfileScreenState.Content).age
+    }
+    return null
+  }
+
+  fun getPhysique() : Physique? {
+    if(_screenStateStream.value is ProfileScreenState.Content){
+      return (_screenStateStream.value as ProfileScreenState.Content).physique
+    }
+    return null
+  }
+
+  fun getActivity() : ActivityIntensity? {
+    if(_screenStateStream.value is ProfileScreenState.Content){
+      return (_screenStateStream.value as ProfileScreenState.Content).activityIntensity
+    }
+    return null
+  }
+
+  fun getGoal() : Goal? {
+    if(_screenStateStream.value is ProfileScreenState.Content){
+      return (_screenStateStream.value as ProfileScreenState.Content).goal
+    }
+    return null
+  }
+
   fun setContent(
     weight: Double,
     height: Double,

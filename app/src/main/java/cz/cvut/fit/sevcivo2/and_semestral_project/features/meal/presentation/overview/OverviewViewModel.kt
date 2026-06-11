@@ -27,6 +27,54 @@ class OverviewViewModel() : ViewModel() {
       }
     }
   }
+
+  fun getTotalCalories() : Double {
+    if(_screenStateStream.value is OverviewScreenState.Content){
+      return (_screenStateStream.value as OverviewScreenState.Content).meals
+        .sumOf{ it.calories }
+    }
+    return 0.0
+  }
+
+  fun getTotalFiber() : Double {
+    if(_screenStateStream.value is OverviewScreenState.Content){
+      return (_screenStateStream.value as OverviewScreenState.Content).meals
+        .sumOf{ it.fiber }
+    }
+    return 0.0
+  }
+
+  fun getTotalAlcohol() : Double {
+    if(_screenStateStream.value is OverviewScreenState.Content){
+      return (_screenStateStream.value as OverviewScreenState.Content).meals
+        .sumOf{ it.alcohol }
+    }
+    return 0.0
+  }
+
+  fun getTotalProtein() : Double {
+    if(_screenStateStream.value is OverviewScreenState.Content){
+      return (_screenStateStream.value as OverviewScreenState.Content).meals
+        .sumOf{ it.protein }
+    }
+    return 0.0
+  }
+
+  fun getTotalSugar() : Double {
+    if(_screenStateStream.value is OverviewScreenState.Content){
+      return (_screenStateStream.value as OverviewScreenState.Content).meals
+        .sumOf{ it.sugar }
+    }
+    return 0.0
+  }
+
+  fun getTotalFat() : Double {
+    if(_screenStateStream.value is OverviewScreenState.Content){
+      return (_screenStateStream.value as OverviewScreenState.Content).meals
+        .sumOf{ it.fat }
+    }
+    return 0.0
+  }
 }
 
 sealed interface OverviewScreenState{

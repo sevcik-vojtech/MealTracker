@@ -24,6 +24,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -33,16 +35,21 @@ import org.koin.androidx.compose.koinViewModel
 import cz.cvut.fit.sevcivo2.and_semestral_project.R
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.domain.Meal
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.MealCardOverview
+import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.profile.ProfileScreenState
+import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.profile.ProfileViewModel
 
 @Composable
 fun OverviewScreen(
   onAddClick: () -> Unit,
   viewModel: OverviewViewModel = koinViewModel(),
+  profileViewModel: ProfileViewModel
 ){
   val screenState by viewModel.screenStateStream.collectAsStateWithLifecycle()
+  val profileScreenState by profileViewModel.screenStateStream.collectAsStateWithLifecycle()
 
   OverviewScreenContent(
     screenState,
+    profileScreenState,
     onAddClick
   )
 }
@@ -51,6 +58,7 @@ fun OverviewScreen(
 @Composable
 fun OverviewScreenContent(
   screenState: OverviewScreenState,
+  profileScreenState: ProfileScreenState,
   onAddClick: () -> Unit,
 ){
   Scaffold(
@@ -149,7 +157,7 @@ private fun DietRatingPanel(){
           Image(
             painter = painterResource(id = R.drawable.calories),
             contentDescription = stringResource(id = R.string.calories),
-            modifier = Modifier.size(30.dp)
+            modifier = Modifier.size(30.dp),
           )
           Image(
             painter = painterResource(id = R.drawable.fiber),
