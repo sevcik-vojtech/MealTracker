@@ -15,3 +15,12 @@ val Grey = Color(0xFFE0E0E0)
 val LightGrey = Color(0xFFF5F5F5)
 
 val GreyNeutral = Color(0xFF9E9E9E)
+
+
+val ScaleYellow = Color(0xFFFFFF00)
+val ScaleYellowGreen = Color(0xFFAAFF00)
+val ScaleGreenYellow = Color(0xFF55FF00)
+val ScaleGreen = Color(0xFF00FF00)
+val ScaleGreenRed = Color(0xFF55AA00)
+val ScaleRedGreen = Color(0xFFAA5500)
+val ScaleRed = Color(0xFFFF0000)

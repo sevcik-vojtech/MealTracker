@@ -39,17 +39,23 @@ import cz.cvut.fit.sevcivo2.and_semestral_project.core.presentation.ui.theme.Gre
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.domain.Meal
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.MealCardAdd
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.MealCardOverview
+import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.overview.OverviewViewModel
+import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.profile.ProfileViewModel
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun AddScreen(
   onBackClick: () -> Unit,
   onMealClick: (Meal) -> Unit,
-  viewModel: AddViewModel = koinViewModel()
+  viewModel: AddViewModel = koinViewModel(),
+  overviewViewModel: OverviewViewModel,
+  profileViewModel: ProfileViewModel,
 ){
   val screenState by viewModel.screenStateStream.collectAsStateWithLifecycle()
 
   AddScreenContent(
+    overviewViewModel,
+    profileViewModel,
     screenState = screenState,
     onBackClick = onBackClick,
     onMealClick = onMealClick,
@@ -60,6 +66,8 @@ fun AddScreen(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddScreenContent(
+  overviewViewModel: OverviewViewModel,
+  profileViewModel: ProfileViewModel,
   screenState: AddScreenState,
   onBackClick: () -> Unit,
   onMealClick: (Meal) -> Unit,
@@ -116,6 +124,8 @@ fun AddScreenContent(
       when (screenState){
         is AddScreenState.Loading -> LoadingState()
         is AddScreenState.Empty -> EmptyState(
+          overviewViewModel,
+          profileViewModel,
           screenState.recommended,
           onMealClick
         )
@@ -139,8 +149,41 @@ private fun ErrorState(){
   Text(text = stringResource(id = R.string.error))
 }
 
+private fun isValidToRecommend(
+  meal: Meal,
+  recCal: Double, consCal: Double,
+  recFiber: Double, consFiber: Double,
+  recAlcohol: Double, consAlcohol: Double,
+  recProtein: Double, consProtein: Double,
+  recSugar: Double, consSugar: Double,
+  recFat: Double, consFat: Double
+  ): Boolean {
+  return  isValidToRecommendByValue(meal.calories, consCal, recCal) &&
+          isValidToRecommendByValue(meal.fiber, consFiber, recFiber) &&
+          isValidToRecommendByValue(meal.alcohol, consAlcohol, recAlcohol) &&
+          isValidToRecommendByValue(meal.protein, consProtein, recProtein) &&
+          isValidToRecommendByValue(meal.sugar, consSugar, recSugar) &&
+          isValidToRecommendByValue(meal.fat, consFat, recFat)
+}
+
+private fun isValidToRecommendByValue(
+  mealValue: Double,
+  consumed: Double,
+  recommended: Double
+): Boolean {
+  val remainingBudgetWithBuffer = (recommended * 1.1) - consumed
+  return mealValue <= remainingBudgetWithBuffer
+}
+
+
+/*
+  TODO: Recommended list doesn't update automatically, only after opening screen
+  Fix? - Get both overview and profile screen states, calculate values here?
+*/
 @Composable
 private fun EmptyState(
+  overviewViewModel: OverviewViewModel,
+  profileViewModel: ProfileViewModel,
   meals: List<Meal>,
   onMealClick: (Meal) -> Unit,
 ){
@@ -165,10 +208,27 @@ private fun EmptyState(
         verticalArrangement = Arrangement.spacedBy(4.dp)
       ) {
         items(meals, key = { it.id }){ meal ->
-          MealCardAdd(
-            meal = meal,
-            onClick = { onMealClick(meal) }
-          )
+          if(isValidToRecommend(
+              meal,
+              profileViewModel.getRecommendedCalories(),
+              overviewViewModel.getTotalCalories(),
+              profileViewModel.getRecommendedFiber(),
+              overviewViewModel.getTotalFiber(),
+              profileViewModel.getRecommendedAlcohol(),
+              overviewViewModel.getTotalAlcohol(),
+              profileViewModel.getRecommendedProtein(),
+              overviewViewModel.getTotalProtein(),
+              profileViewModel.getRecommendedSugar(),
+              overviewViewModel.getTotalSugar(),
+              profileViewModel.getRecommendedFat(),
+              overviewViewModel.getTotalFat(),
+            )
+          ){
+            MealCardAdd(
+              meal = meal,
+              onClick = { onMealClick(meal) }
+            )
+          }
         }
       }
     }

@@ -25,46 +25,28 @@ class ProfileViewModel : ViewModel() {
     Getters return null if the user hasn't given their profile info yet
   */
 
-  fun getWeight() : Double? {
-    if(_screenStateStream.value is ProfileScreenState.Content){
-      return (_screenStateStream.value as ProfileScreenState.Content).weight
-    }
-    return null
+  fun getRecommendedCalories() : Double {
+    return 1000.0
   }
 
-  fun getHeight() : Double? {
-    if(_screenStateStream.value is ProfileScreenState.Content){
-      return (_screenStateStream.value as ProfileScreenState.Content).height
-    }
-    return null
+  fun getRecommendedFiber() : Double {
+    return 1000.0
   }
 
-  fun getAge() : Int? {
-    if(_screenStateStream.value is ProfileScreenState.Content){
-      return (_screenStateStream.value as ProfileScreenState.Content).age
-    }
-    return null
+  fun getRecommendedAlcohol() : Double {
+    return 0.0
   }
 
-  fun getPhysique() : Physique? {
-    if(_screenStateStream.value is ProfileScreenState.Content){
-      return (_screenStateStream.value as ProfileScreenState.Content).physique
-    }
-    return null
+  fun getRecommendedProtein() : Double {
+    return 1000.0
   }
 
-  fun getActivity() : ActivityIntensity? {
-    if(_screenStateStream.value is ProfileScreenState.Content){
-      return (_screenStateStream.value as ProfileScreenState.Content).activityIntensity
-    }
-    return null
+  fun getRecommendedSugar() : Double {
+    return 1000.0
   }
 
-  fun getGoal() : Goal? {
-    if(_screenStateStream.value is ProfileScreenState.Content){
-      return (_screenStateStream.value as ProfileScreenState.Content).goal
-    }
-    return null
+  fun getRecommendedFat() : Double {
+    return 1000.0
   }
 
   fun setContent(

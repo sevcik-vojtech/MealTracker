@@ -41,7 +41,9 @@ fun Navigation(
       entry<BackStackKey.AddMeal> {
         AddScreen(
           onBackClick = { backStack.removeLastOrNull() },
-          onMealClick = { overviewViewModel.addMeal(it) }
+          onMealClick = { overviewViewModel.addMeal(it) },
+          overviewViewModel = overviewViewModel,
+          profileViewModel = profileViewModel,
         )
       }
       entry<BackStackKey.Profile> {
