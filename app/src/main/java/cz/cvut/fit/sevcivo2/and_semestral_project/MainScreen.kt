@@ -28,6 +28,9 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import cz.cvut.fit.sevcivo2.and_semestral_project.core.presentation.ui.BackStackKey
 import cz.cvut.fit.sevcivo2.and_semestral_project.core.presentation.ui.Navigation
 import cz.cvut.fit.sevcivo2.and_semestral_project.core.presentation.ui.theme.Grey
+import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.overview.OverviewViewModel
+import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.profile.ProfileViewModel
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun MainScreen(){
@@ -110,9 +113,16 @@ fun MainScreen(){
       }
     }
   ) { contentPadding ->
+    val overviewViewModel: OverviewViewModel = koinViewModel()
+    val profileViewModel: ProfileViewModel = koinViewModel()
+
+    // Creating viewModels here to make them persistent throughout the whole app
+
     Navigation(
       backStack = backStack,
-      modifier = Modifier.padding(contentPadding)
+      modifier = Modifier.padding(contentPadding),
+      overviewViewModel,
+      profileViewModel
     )
   }
 }

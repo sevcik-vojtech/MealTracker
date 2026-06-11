@@ -355,8 +355,8 @@ fun ContentState(
           modifier = Modifier.padding(16.dp),
           verticalArrangement = Arrangement.Center
         ) {
-          Text(text = stringResource(R.string.weight) + "$formattedWeight")
-          Text(text = stringResource(R.string.height) + "$formattedHeight")
+          Text(text = stringResource(R.string.weight) + formattedWeight)
+          Text(text = stringResource(R.string.height) + formattedHeight)
         }
       }
 

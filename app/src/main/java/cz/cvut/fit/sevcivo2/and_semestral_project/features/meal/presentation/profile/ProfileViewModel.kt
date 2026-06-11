@@ -7,8 +7,6 @@ import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.pro
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
-import java.time.LocalDate
-import java.util.Date
 
 class ProfileViewModel : ViewModel() {
   private val _screenStateStream = MutableStateFlow<ProfileScreenState>(
@@ -39,10 +37,9 @@ class ProfileViewModel : ViewModel() {
   }
 
   /*
-    Lada Vagner would personally throw me out of the school
-    if he saw this, to punish myself, I will not have virzinko today :(
+    This is probably just bad design, maybe
+    it should be split into two screens
   */
-
 
   fun setWeight(weight: Double) {
     if(_screenStateStream.value is ProfileScreenState.Content){
@@ -102,32 +99,83 @@ class ProfileViewModel : ViewModel() {
   }
 
   fun setPhysique(physique: Physique?) {
-    if(_screenStateStream.value is ProfileScreenState.Empty){
-      (_screenStateStream.value as ProfileScreenState.Empty).physique = physique
-    }
-    else if(_screenStateStream.value is ProfileScreenState.Content &&
-      physique != null){
-      (_screenStateStream.value as ProfileScreenState.Content).physique = physique
+    _screenStateStream.update {
+      when (_screenStateStream.value){
+        is ProfileScreenState.Empty -> {
+          ProfileScreenState.Empty(
+            (_screenStateStream.value as ProfileScreenState.Empty).weight,
+            (_screenStateStream.value as ProfileScreenState.Empty).height,
+            (_screenStateStream.value as ProfileScreenState.Empty).age,
+            physique,
+            (_screenStateStream.value as ProfileScreenState.Empty).activityIntensity,
+            (_screenStateStream.value as ProfileScreenState.Empty).goal
+          )
+        }
+        is ProfileScreenState.Content -> {
+          ProfileScreenState.Content(
+            (_screenStateStream.value as ProfileScreenState.Content).weight,
+            (_screenStateStream.value as ProfileScreenState.Content).height,
+            (_screenStateStream.value as ProfileScreenState.Content).age,
+            physique!!, // There's no way to set this to null through the ui, so it should be fine
+            (_screenStateStream.value as ProfileScreenState.Content).activityIntensity,
+            (_screenStateStream.value as ProfileScreenState.Content).goal
+          )
+        }
+      }
     }
   }
 
   fun setActivityIntensity(activity: ActivityIntensity?) {
-    if(_screenStateStream.value is ProfileScreenState.Empty){
-      (_screenStateStream.value as ProfileScreenState.Empty).activityIntensity = activity
-    }
-    else if(_screenStateStream.value is ProfileScreenState.Content &&
-      activity != null){
-      (_screenStateStream.value as ProfileScreenState.Content).activityIntensity = activity
+    _screenStateStream.update {
+      when (_screenStateStream.value){
+        is ProfileScreenState.Empty -> {
+          ProfileScreenState.Empty(
+            (_screenStateStream.value as ProfileScreenState.Empty).weight,
+            (_screenStateStream.value as ProfileScreenState.Empty).height,
+            (_screenStateStream.value as ProfileScreenState.Empty).age,
+            (_screenStateStream.value as ProfileScreenState.Empty).physique,
+            activity,
+            (_screenStateStream.value as ProfileScreenState.Empty).goal
+          )
+        }
+        is ProfileScreenState.Content -> {
+          ProfileScreenState.Content(
+            (_screenStateStream.value as ProfileScreenState.Content).weight,
+            (_screenStateStream.value as ProfileScreenState.Content).height,
+            (_screenStateStream.value as ProfileScreenState.Content).age,
+            (_screenStateStream.value as ProfileScreenState.Content).physique,
+            activity!!,
+            (_screenStateStream.value as ProfileScreenState.Content).goal
+          )
+        }
+      }
     }
   }
 
   fun setGoal(goal: Goal?) {
-    if(_screenStateStream.value is ProfileScreenState.Empty) {
-      (_screenStateStream.value as ProfileScreenState.Empty).goal = goal
-    }
-    else if(_screenStateStream.value is ProfileScreenState.Content &&
-      goal != null) {
-      (_screenStateStream.value as ProfileScreenState.Content).goal = goal
+    _screenStateStream.update {
+      when (_screenStateStream.value){
+        is ProfileScreenState.Empty -> {
+          ProfileScreenState.Empty(
+            (_screenStateStream.value as ProfileScreenState.Empty).weight,
+            (_screenStateStream.value as ProfileScreenState.Empty).height,
+            (_screenStateStream.value as ProfileScreenState.Empty).age,
+            (_screenStateStream.value as ProfileScreenState.Empty).physique,
+            (_screenStateStream.value as ProfileScreenState.Empty).activityIntensity,
+            goal
+          )
+        }
+        is ProfileScreenState.Content -> {
+          ProfileScreenState.Content(
+            (_screenStateStream.value as ProfileScreenState.Content).weight,
+            (_screenStateStream.value as ProfileScreenState.Content).height,
+            (_screenStateStream.value as ProfileScreenState.Content).age,
+            (_screenStateStream.value as ProfileScreenState.Content).physique,
+            (_screenStateStream.value as ProfileScreenState.Content).activityIntensity,
+            goal!!
+          )
+        }
+      }
     }
   }
 }

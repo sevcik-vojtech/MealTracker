@@ -12,12 +12,15 @@ import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.add
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.overview.OverviewScreen
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.overview.OverviewViewModel
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.profile.ProfileScreen
+import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.profile.ProfileViewModel
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun Navigation(
   backStack: NavBackStack<NavKey>,
   modifier: Modifier = Modifier,
+  overviewViewModel: OverviewViewModel,
+  profileViewModel: ProfileViewModel
 ) {
   NavDisplay(
     backStack = backStack,
@@ -28,7 +31,6 @@ fun Navigation(
       rememberViewModelStoreNavEntryDecorator(),
     ),
     entryProvider = entryProvider {
-      val overviewViewModel: OverviewViewModel = koinViewModel()
       entry<BackStackKey.Overview> {
         OverviewScreen(
           onAddClick = { backStack.add(BackStackKey.AddMeal) },
@@ -42,7 +44,9 @@ fun Navigation(
         )
       }
       entry<BackStackKey.Profile> {
-        ProfileScreen()
+        ProfileScreen(
+          viewModel = profileViewModel
+        )
       }
     }
   )
