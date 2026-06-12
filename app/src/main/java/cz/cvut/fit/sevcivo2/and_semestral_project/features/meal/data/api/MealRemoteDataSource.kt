@@ -9,7 +9,7 @@ import io.ktor.http.HttpMethod
 class MealRemoteDataSource(private val apiClient: ApiClient) {
   suspend fun getMeals(): List<Meal> {
     val response = apiClient.request<MealResponse>(
-      endpoint = "complexSearch?query=burger&number=5&" +
+      endpoint = "recipes/complexSearch?query=&number=5&" +
                  "addRecipeNutrition=true&apiKey=301fcb6ac44445d4b9fffa7dbba92107",
       method = HttpMethod.Get,
     )

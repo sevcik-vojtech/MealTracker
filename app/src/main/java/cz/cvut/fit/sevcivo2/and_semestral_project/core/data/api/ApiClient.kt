@@ -22,7 +22,7 @@ class ApiClient {
   private val httpClient = HttpClient {
     defaultRequest {
       contentType(ContentType.Application.Json)
-      url("https://api.spoonacular.com/recipes/")
+      url("https://api.spoonacular.com/")
     }
     install(ContentNegotiation) {
       json(
