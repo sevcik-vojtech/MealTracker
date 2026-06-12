@@ -25,28 +25,123 @@ class ProfileViewModel : ViewModel() {
     Getters return null if the user hasn't given their profile info yet
   */
 
+  // Returns recommended daily calorie intake in kcal
   fun getRecommendedCalories() : Double {
-    return 1000.0
+    if(_screenStateStream.value !is ProfileScreenState.Content){
+      return 0.0
+    }
+
+    val weight = (_screenStateStream.value as ProfileScreenState.Content).weight
+    val height = (_screenStateStream.value as ProfileScreenState.Content).height
+    val age = (_screenStateStream.value as ProfileScreenState.Content).age
+    val physique = (_screenStateStream.value as ProfileScreenState.Content).physique
+    val activity = (_screenStateStream.value as ProfileScreenState.Content).activityIntensity
+    val goal = (_screenStateStream.value as ProfileScreenState.Content).goal
+    var recCal = 0.0
+    // Basal metabolic rate
+    if(physique == Physique.MASCULINE){
+      recCal = 10 * weight + 6.25 * height - 5 * age + 5
+    }
+    else if (physique == Physique.FEMININE) {
+      recCal = 10 * weight + 6.25 * height - 5 * age - 161
+    }
+    if(activity == ActivityIntensity.ATHLETE){
+      recCal *= 1.2
+    }
+    else if(activity == ActivityIntensity.ACTIVE){
+      recCal *= 1.1
+    }
+    // No change for INACTIVE activityIntensity
+    if(goal == Goal.LOOSE_WEIGHT){
+      recCal *= 0.9
+    }
+    // No change for GAIN_MUSCLE and MAINTAIN_PHYSIQUE
+    return recCal
   }
 
+  // Returns recommended daily fiber intake in grams
   fun getRecommendedFiber() : Double {
-    return 1000.0
+    return (getRecommendedCalories() / 1000) * 14
   }
 
+  // Sadly, no amount of alcohol greater than 0 is healthy
   fun getRecommendedAlcohol() : Double {
     return 0.0
   }
 
+  // Returns recommended daily protein intake in grams
   fun getRecommendedProtein() : Double {
-    return 1000.0
+    if(_screenStateStream.value !is ProfileScreenState.Content){
+      return 0.0
+    }
+
+    val age = (_screenStateStream.value as ProfileScreenState.Content).age
+    val physique = (_screenStateStream.value as ProfileScreenState.Content).physique
+    val goal = (_screenStateStream.value as ProfileScreenState.Content).goal
+    var recProtein = 0.0
+
+    if(age <= 3){
+      return 13.0
+    }
+    else if(age <= 8){
+      return 19.0
+    }
+    else if(age <= 13){
+      return 34.0
+    }
+    if(physique == Physique.MASCULINE){
+      if(age <= 18){
+        recProtein = 52.0
+      }
+      else {
+        recProtein = 56.0
+      }
+    }
+    else if(physique == Physique.FEMININE){
+      recProtein = 46.0
+    }
+    if(goal == Goal.GAIN_MUSCLE){
+      recProtein *= 1.1
+    }
+
+    return recProtein
   }
 
+  // Returns recommended daily sugar intake in grams
   fun getRecommendedSugar() : Double {
-    return 1000.0
+    if(_screenStateStream.value !is ProfileScreenState.Content){
+      return 0.0
+    }
+
+    val age = (_screenStateStream.value as ProfileScreenState.Content).age
+
+    return if(age < 1){
+      10.0
+    } else if(age < 3){
+      14.0
+    } else if(age < 6){
+      19.0
+    } else if(age < 10){
+      24.0
+    } else{
+      30.0
+    }
   }
 
   fun getRecommendedFat() : Double {
-    return 1000.0
+    if(_screenStateStream.value !is ProfileScreenState.Content){
+      return 0.0
+    }
+
+    val age = (_screenStateStream.value as ProfileScreenState.Content).age
+    val recCal = getRecommendedCalories()
+
+    return if(age < 3){
+      recCal * 0.4
+    } else{
+      recCal * 0.35
+    }
+
   }
 
   fun setContent(
