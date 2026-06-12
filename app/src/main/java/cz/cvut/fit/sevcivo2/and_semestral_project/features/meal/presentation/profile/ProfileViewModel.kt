@@ -70,6 +70,7 @@ class ProfileViewModel : ViewModel() {
   }
 
   // Returns recommended daily protein intake in grams
+  // TODO return values are too low
   fun getRecommendedProtein() : Double {
     if(_screenStateStream.value !is ProfileScreenState.Content){
       return 0.0

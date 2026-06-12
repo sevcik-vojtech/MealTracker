@@ -23,39 +23,12 @@ class AddViewModel(private val repository: MealRepository) : ViewModel() {
         cachedMeals = results.meals
         _screenStateStream.value = AddScreenState.Empty(
           query = "",
-          recommended = filterMealsByNutrients(
-            results.meals,
-            1000,
-            1000,
-            1000,
-            1000,
-            1000,
-            1000
-          )
+          meals = results.meals
         )
       }
       else{
         _screenStateStream.value = AddScreenState.Error(query = "")
       }
-    }
-  }
-
-  fun filterMealsByNutrients(
-    meals: List<Meal>,
-    maxCalories: Int,
-    maxFiber: Int,
-    maxAlcohol: Int,
-    maxProtein: Int,
-    maxSugar: Int,
-    maxFat: Int
-  ): List<Meal> {
-    return meals.filter { meal ->
-      meal.calories <= maxCalories &&
-              meal.fiber <= maxFiber &&
-              meal.alcohol <= maxAlcohol &&
-              meal.protein <= maxProtein &&
-              meal.sugar <= maxSugar &&
-              meal.fat <= maxFat
     }
   }
 
@@ -79,14 +52,8 @@ class AddViewModel(private val repository: MealRepository) : ViewModel() {
   fun clearText() {
     _screenStateStream.update { AddScreenState.Empty(
       query = "",
-      recommended = filterMealsByNutrients(
-        cachedMeals,
-        1000,
-        1000,
-        0,
-        1000,
-        1000,
-        1000)) }
+      meals = cachedMeals
+    ) }
   }
 }
 
@@ -102,7 +69,7 @@ sealed interface AddScreenState {
 
   data class Empty(
     override val query: String,
-    val recommended: List<Meal>,
+    val meals: List<Meal>, // Meals are filtered for recommendation in the ui
   ) : AddScreenState
   data class Error(
     override val query: String

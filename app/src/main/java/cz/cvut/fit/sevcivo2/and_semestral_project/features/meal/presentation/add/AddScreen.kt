@@ -126,7 +126,7 @@ fun AddScreenContent(
         is AddScreenState.Empty -> EmptyState(
           overviewViewModel,
           profileViewModel,
-          screenState.recommended,
+          screenState.meals,
           onMealClick
         )
         is AddScreenState.Error -> ErrorState()
