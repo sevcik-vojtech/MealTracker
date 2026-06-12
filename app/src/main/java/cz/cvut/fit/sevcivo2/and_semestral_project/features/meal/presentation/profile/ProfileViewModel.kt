@@ -10,13 +10,21 @@ import kotlinx.coroutines.flow.update
 
 class ProfileViewModel : ViewModel() {
   private val _screenStateStream = MutableStateFlow<ProfileScreenState>(
-    ProfileScreenState.Empty(
+    /*ProfileScreenState.Empty(
       "",
       "",
       "",
       null,
       null,
       null,
+    )*/
+    ProfileScreenState.Content( // For Testing
+      74.4,
+      181.1,
+      23,
+      Physique.MASCULINE,
+      ActivityIntensity.ACTIVE,
+      Goal.GAIN_MUSCLE
     )
   )
   val screenStateStream get() = _screenStateStream.asStateFlow()

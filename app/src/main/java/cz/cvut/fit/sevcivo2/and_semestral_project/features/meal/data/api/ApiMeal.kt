@@ -5,12 +5,21 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class ApiMeal(
   val id: Long,
-  val name: String,
-  val calories: Double,
-  val fiber: Double,
-  val alcohol: Double,
-  val protein: Double,
-  val sugar: Double,
-  val fat: Double,
-  val image: String
+  val title: String,
+  val image: String,
+  val imageType: String,
+  val nutrition: ApiNutrition
 )
+
+@Serializable
+data class ApiNutrition(
+  val nutrients: List<ApiNutrient>
+)
+
+@Serializable
+data class ApiNutrient(
+  val name: String,
+  val amount: Double,
+  val unit: String
+)
+

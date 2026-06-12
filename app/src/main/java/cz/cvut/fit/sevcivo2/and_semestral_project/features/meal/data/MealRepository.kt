@@ -1,5 +1,6 @@
 package cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.data
 
+import android.util.Log
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.data.api.MealRemoteDataSource
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.data.db.MealLocalDataSource
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.domain.Meal
@@ -25,6 +26,9 @@ class MealRepository(
   suspend fun getMeals(): MealResult {
     return try {
       val meals = localDataSource.getMealsStream().first()
+      if(meals.size == 0){
+        throw NoSuchElementException("Local database is empty") // Kulisarna
+      }
       MealResult(meals, isSuccess = true)
     }
     catch (t: Throwable) {

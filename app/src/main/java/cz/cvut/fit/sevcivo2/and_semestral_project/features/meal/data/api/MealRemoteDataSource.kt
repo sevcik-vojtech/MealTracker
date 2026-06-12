@@ -14,18 +14,50 @@ class MealRemoteDataSource(private val apiClient: ApiClient) {
       method = HttpMethod.Get,
     )
     return response.results.map { apiMeal ->
-      Meal(
-        id = apiMeal.id,
-        name = apiMeal.name,
-        calories = apiMeal.calories,
-        fiber = apiMeal.fiber,
-        alcohol = apiMeal.alcohol,
-        protein = apiMeal.protein,
-        sugar = apiMeal.sugar,
-        fat = apiMeal.fat,
-        image = apiMeal.image
+      parseApiMealToMeal(
+        apiMeal.id,
+        apiMeal.title,
+        apiMeal.nutrition.nutrients,
+        apiMeal.image
       )
     }
+  }
+
+  private fun parseApiMealToMeal(
+    id: Long,
+    name: String,
+    nutrients: List<ApiNutrient>,
+    image: String
+  ) : Meal {
+    var calories = 0.0
+    var fiber = 0.0
+    var alcohol = 0.0
+    var protein = 0.0
+    var sugar = 0.0
+    var fat = 0.0
+
+    nutrients.forEach { nutrient ->
+      if(nutrient.name == "Calories"){
+        calories = nutrient.amount
+      }
+      if(nutrient.name == "Fiber"){
+        fiber = nutrient.amount
+      }
+      if(nutrient.name == "Alcohol"){
+        alcohol = nutrient.amount
+      }
+      if(nutrient.name == "Protein"){
+        protein = nutrient.amount
+      }
+      if(nutrient.name == "Carbohydrates"){
+        sugar = nutrient.amount
+      }
+      if(nutrient.name == "Fat"){
+        fat = nutrient.amount
+      }
+    }
+
+    return Meal(id, name, calories, fiber, alcohol, protein, sugar, fat, image)
   }
 
 }
