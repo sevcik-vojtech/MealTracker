@@ -18,14 +18,11 @@ import io.ktor.http.isSuccess
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 
-
-
 class ApiClient {
-
   private val httpClient = HttpClient {
     defaultRequest {
       contentType(ContentType.Application.Json)
-      url(""/* TODO */)
+      url("https://api.spoonacular.com/recipes/")
     }
     install(ContentNegotiation) {
       json(

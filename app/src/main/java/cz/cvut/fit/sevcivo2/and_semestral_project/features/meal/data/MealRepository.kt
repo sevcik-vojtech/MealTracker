@@ -1,10 +1,16 @@
 package cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.data
 
+import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.data.api.MealRemoteDataSource
+import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.data.db.MealLocalDataSource
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.domain.Meal
+import kotlinx.coroutines.flow.first
 
-class MealRepository {
+class MealRepository(
+  private val localDataSource: MealLocalDataSource,
+  private val remoteDataSource: MealRemoteDataSource
+) {
   // Nutrient values in mock got from AI
-  suspend fun getMealsMock() : MealResult{
+  fun getMealsMock() : MealResult{
     return MealResult(
       arrayListOf(
         Meal(0, "Eggs on toast", 320.0, 2.0, 0.0, 18.0, 3.0, 12.0, "image"),
@@ -14,6 +20,24 @@ class MealRepository {
         Meal(4, "Bier", 210.0, 0.0, 20.0, 12.0, 0.0, 0.0, "image"),
       ),
       true)
+  }
+
+  suspend fun getMeals(): MealResult {
+    return try {
+      val meals = localDataSource.getMealsStream().first()
+      MealResult(meals, isSuccess = true)
+    }
+    catch (t: Throwable) {
+      try {
+        val meals = remoteDataSource.getMeals()
+        localDataSource.deleteAll()
+        localDataSource.insert(meals)
+        MealResult(meals, isSuccess = true)
+      }
+      catch (t: Throwable) {
+        MealResult(emptyList(), false)
+      }
+    }
   }
 
 
