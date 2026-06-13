@@ -94,7 +94,10 @@ fun OverviewScreenContent(
       .fillMaxSize()
       .padding(contentPadding),
       verticalArrangement = Arrangement.spacedBy(12.dp)) {
-      DietRatingPanel(viewModel, profileViewModel)
+      // Using profileViewModel instead of profileScreenState is fine
+      // since the change occurs in a different screen and updates
+      // after entering the overview screen, still it is sloppy and should be changed
+      DietRatingPanel(screenState, profileViewModel)
       when (screenState){
         is OverviewScreenState.Empty -> EmptyState()
         is OverviewScreenState.Error -> ErrorState()
@@ -125,12 +128,11 @@ private fun ContentState(
   modifier: Modifier = Modifier,
   onRemove: (Int) -> Unit
 ){
-  var key = 0 // Allows to keep duplicates in overview
   LazyColumn(
     modifier = modifier.fillMaxSize(),
     verticalArrangement = Arrangement.spacedBy(12.dp),
     contentPadding = PaddingValues(bottom = 10.dp)
-  ) {
+  ) { // Allows to keep duplicates in overview
     itemsIndexed(meals, key = { index, _ -> index }) { index, meal ->
       MealCardOverview(
         meal = meal,
@@ -173,9 +175,51 @@ fun getIconColor(currValue: Double, targetValue: Double) : Color {
   }
 }
 
+fun getTotalCalories(screenState: OverviewScreenState) : Double {
+  if(screenState is OverviewScreenState.Content){
+    return screenState.meals.sumOf{ it.calories }
+  }
+  return 0.0
+}
+
+fun getTotalFiber(screenState: OverviewScreenState) : Double {
+  if(screenState is OverviewScreenState.Content){
+    return screenState.meals.sumOf{ it.fiber }
+  }
+  return 0.0
+}
+
+fun getTotalAlcohol(screenState: OverviewScreenState) : Double {
+  if(screenState is OverviewScreenState.Content){
+    return screenState.meals.sumOf{ it.alcohol }
+  }
+  return 0.0
+}
+
+fun getTotalProtein(screenState: OverviewScreenState) : Double {
+  if(screenState is OverviewScreenState.Content){
+    return screenState.meals.sumOf{ it.protein }
+  }
+  return 0.0
+}
+
+fun getTotalSugar(screenState: OverviewScreenState) : Double {
+  if(screenState is OverviewScreenState.Content){
+    return screenState.meals.sumOf{ it.sugar }
+  }
+  return 0.0
+}
+
+fun getTotalFat(screenState: OverviewScreenState) : Double {
+  if(screenState is OverviewScreenState.Content){
+    return screenState.meals.sumOf{ it.fat }
+  }
+  return 0.0
+}
+
 @Composable
 private fun DietRatingPanel(
-  viewModel: OverviewViewModel,
+  screenState: OverviewScreenState,
   profileViewModel: ProfileViewModel
 ){
   Card(
@@ -207,7 +251,7 @@ private fun DietRatingPanel(
             modifier = Modifier.size(30.dp),
             colorFilter = ColorFilter.tint(
               getIconColor(
-                viewModel.getTotalCalories(),
+                getTotalCalories(screenState),
                 profileViewModel.getRecommendedCalories()
               )
             )
@@ -218,7 +262,7 @@ private fun DietRatingPanel(
             modifier = Modifier.size(30.dp),
             colorFilter = ColorFilter.tint(
               getIconColor(
-                viewModel.getTotalFiber(),
+                getTotalFiber(screenState),
                 profileViewModel.getRecommendedFiber()
               )
             )
@@ -229,7 +273,7 @@ private fun DietRatingPanel(
             modifier = Modifier.size(30.dp),
             colorFilter = ColorFilter.tint(
               getIconColor(
-                viewModel.getTotalAlcohol(),
+                getTotalAlcohol(screenState),
                 profileViewModel.getRecommendedAlcohol()
               )
             )
@@ -240,7 +284,7 @@ private fun DietRatingPanel(
             modifier = Modifier.size(30.dp),
             colorFilter = ColorFilter.tint(
               getIconColor(
-                viewModel.getTotalProtein(),
+                getTotalProtein(screenState),
                 profileViewModel.getRecommendedProtein()
               )
             )
@@ -251,7 +295,7 @@ private fun DietRatingPanel(
             modifier = Modifier.size(30.dp),
             colorFilter = ColorFilter.tint(
               getIconColor(
-                viewModel.getTotalSugar(),
+                getTotalSugar(screenState),
                 profileViewModel.getRecommendedSugar()
               )
             )
@@ -262,7 +306,7 @@ private fun DietRatingPanel(
             modifier = Modifier.size(30.dp),
             colorFilter = ColorFilter.tint(
               getIconColor(
-                viewModel.getTotalFat(),
+                getTotalFat(screenState),
                 profileViewModel.getRecommendedFat()
               )
             )

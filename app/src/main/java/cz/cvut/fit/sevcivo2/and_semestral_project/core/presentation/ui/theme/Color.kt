@@ -14,7 +14,7 @@ val Pink40 = Color(0xFF7D5260)
 val Grey = Color(0xFFE0E0E0)
 val LightGrey = Color(0xFFF5F5F5)
 
-val GreyNeutral = Color(0xFF9E9E9E)
+val GreyNeutral = Color(0xFFE0E0E0)
 
 val AcceptGreen = Color(0xFFCDEBC5)
 val AcceptRed = Color(0xFFF09393)

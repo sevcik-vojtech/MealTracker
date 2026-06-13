@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -244,6 +245,7 @@ private fun ContentState(
   ){
   LazyColumn(
     modifier = Modifier
+      .padding(12.dp)
       .fillMaxSize(),
     contentPadding = PaddingValues(horizontal = 16.dp),
     verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -252,7 +254,7 @@ private fun ContentState(
       MealCardAdd(
         meal = meal,
         onAdd = { onMealClick(meal) },
-        cardColor = GreyNeutral
+        cardColor = GreyNeutral // The color is slightly off :(
       )
     }
   }

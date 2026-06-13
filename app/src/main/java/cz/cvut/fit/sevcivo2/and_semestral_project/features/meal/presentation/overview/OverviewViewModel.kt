@@ -29,7 +29,6 @@ class OverviewViewModel() : ViewModel() {
   }
 
   fun removeMeal(indexToRemove: Int) {
-    Log.d("removeMeal", indexToRemove.toString())
     if(_screenStateStream.value is OverviewScreenState.Content &&
        (_screenStateStream.value as OverviewScreenState.Content).meals.isEmpty()){
       _screenStateStream.update { OverviewScreenState.Empty }
