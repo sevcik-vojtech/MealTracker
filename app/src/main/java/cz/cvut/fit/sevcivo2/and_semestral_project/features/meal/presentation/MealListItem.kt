@@ -76,7 +76,7 @@ fun AcceptCard(
 }
 
 @Composable
-fun MealCardOverview(meal: Meal, onClick: () -> Unit){
+fun MealCardOverview(meal: Meal, onRemove: () -> Unit){
   var showAccept by remember { mutableStateOf(false) }
   Card(
     modifier = Modifier
@@ -109,21 +109,24 @@ fun MealCardOverview(meal: Meal, onClick: () -> Unit){
         }
       }
       if(showAccept){
-        AcceptCard(AcceptRed, Icons.Default.Clear) { onClick() }
+        AcceptCard(AcceptRed, Icons.Default.Clear) {
+          onRemove()
+          showAccept = !showAccept
+        }
       }
     }
   }
 }
 
 @Composable
-fun MealCardAdd(meal: Meal, onAdd: () -> Unit) {
+fun MealCardAdd(meal: Meal, onAdd: () -> Unit, cardColor: Color) {
   var showAccept by remember { mutableStateOf(false) }
   Card(
     modifier = Modifier
       .padding(horizontal = 16.dp)
       .clickable(onClick = { showAccept = !showAccept } ),
     colors = CardDefaults.cardColors(
-      containerColor = LightGrey
+      containerColor = cardColor
     )
   ) {
     Row(

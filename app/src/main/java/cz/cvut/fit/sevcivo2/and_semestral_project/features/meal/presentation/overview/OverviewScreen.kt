@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.Card
@@ -99,7 +100,8 @@ fun OverviewScreenContent(
         is OverviewScreenState.Error -> ErrorState()
         is OverviewScreenState.Content -> ContentState(
           screenState.meals,
-          Modifier.weight(1f)
+          Modifier.weight(1f),
+          viewModel::removeMeal
         )
       }
     }
@@ -120,7 +122,8 @@ private fun ErrorState(){
 @Composable
 private fun ContentState(
   meals: List<Meal>,
-  modifier: Modifier = Modifier
+  modifier: Modifier = Modifier,
+  onRemove: (Int) -> Unit
 ){
   var key = 0 // Allows to keep duplicates in overview
   LazyColumn(
@@ -128,10 +131,10 @@ private fun ContentState(
     verticalArrangement = Arrangement.spacedBy(12.dp),
     contentPadding = PaddingValues(bottom = 10.dp)
   ) {
-    items(meals, key = { key++ }){ meal ->
+    itemsIndexed(meals, key = { index, _ -> index }) { index, meal ->
       MealCardOverview(
         meal = meal,
-        onClick = {}
+        onRemove = { onRemove(index) }
       )
     }
   }

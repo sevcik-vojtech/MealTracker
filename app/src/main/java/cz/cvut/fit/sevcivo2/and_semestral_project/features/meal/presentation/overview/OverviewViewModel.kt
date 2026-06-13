@@ -28,6 +28,22 @@ class OverviewViewModel() : ViewModel() {
     }
   }
 
+  fun removeMeal(indexToRemove: Int) {
+    Log.d("removeMeal", indexToRemove.toString())
+    if(_screenStateStream.value is OverviewScreenState.Content &&
+       (_screenStateStream.value as OverviewScreenState.Content).meals.isEmpty()){
+      _screenStateStream.update { OverviewScreenState.Empty }
+    }
+    else if(_screenStateStream.value is OverviewScreenState.Content){
+      _screenStateStream.update{
+        OverviewScreenState.Content(
+          (_screenStateStream.value as OverviewScreenState.Content).meals
+            .filterIndexed { index, _ -> index != indexToRemove }
+        )
+      }
+    }
+  }
+
   fun getTotalCalories() : Double {
     if(_screenStateStream.value is OverviewScreenState.Content){
       return (_screenStateStream.value as OverviewScreenState.Content).meals

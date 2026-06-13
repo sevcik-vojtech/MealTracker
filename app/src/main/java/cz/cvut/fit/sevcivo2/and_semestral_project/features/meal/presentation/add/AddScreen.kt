@@ -36,6 +36,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import cz.cvut.fit.sevcivo2.and_semestral_project.R
 import cz.cvut.fit.sevcivo2.and_semestral_project.core.presentation.ui.theme.Grey
 import cz.cvut.fit.sevcivo2.and_semestral_project.core.presentation.ui.theme.GreyNeutral
+import cz.cvut.fit.sevcivo2.and_semestral_project.core.presentation.ui.theme.LightGrey
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.domain.Meal
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.MealCardAdd
 import cz.cvut.fit.sevcivo2.and_semestral_project.features.meal.presentation.MealCardOverview
@@ -226,7 +227,8 @@ private fun EmptyState(
           ){
             MealCardAdd(
               meal = meal,
-              onAdd = { onMealClick(meal) }
+              onAdd = { onMealClick(meal) },
+              cardColor = LightGrey
             )
           }
         }
@@ -247,9 +249,10 @@ private fun ContentState(
     verticalArrangement = Arrangement.spacedBy(4.dp)
   ) {
     items(meals, key = { it.id }){ meal ->
-      MealCardOverview(
+      MealCardAdd(
         meal = meal,
-        onClick = { onMealClick(meal) }
+        onAdd = { onMealClick(meal) },
+        cardColor = GreyNeutral
       )
     }
   }
