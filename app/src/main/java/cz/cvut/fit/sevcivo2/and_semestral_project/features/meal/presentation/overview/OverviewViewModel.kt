@@ -43,6 +43,10 @@ class OverviewViewModel() : ViewModel() {
     }
   }
 
+  fun resetState() {
+    _screenStateStream.update { OverviewScreenState.Empty }
+  }
+
   fun getTotalCalories() : Double {
     if(_screenStateStream.value is OverviewScreenState.Content){
       return (_screenStateStream.value as OverviewScreenState.Content).meals
