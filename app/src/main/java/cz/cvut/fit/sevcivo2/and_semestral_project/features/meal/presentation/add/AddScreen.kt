@@ -226,7 +226,7 @@ private fun EmptyState(
           ){
             MealCardAdd(
               meal = meal,
-              onClick = { onMealClick(meal) }
+              onAdd = { onMealClick(meal) }
             )
           }
         }
