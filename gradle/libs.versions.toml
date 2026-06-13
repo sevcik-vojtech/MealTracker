@@ -9,6 +9,7 @@ activityCompose = "1.13.0"
 kotlin = "2.0.21"
 composeBom = "2024.09.00"
 
+
 android-room = "2.8.4"
 koin = "4.2.1"
 kotlin-serialization-json = "1.10.0"
@@ -18,6 +19,8 @@ material = "1.13.0"
 coil = "3.4.0"
 android-navigation3 = "1.1.0"
 android-lifecycle = "2.10.0"
+work = "2.11.2"
+workRuntimeKtx = "2.11.2"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -51,7 +54,8 @@ coil-network = { group = "io.coil-kt.coil3", name = "coil-network-okhttp", versi
 android-navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "android-navigation3" }
 android-navigation3-ui = { module = "androidx.navigation3:navigation3-ui", version.ref = "android-navigation3" }
 android-lifecycle-viewmodel-navigation3 = { module = "androidx.lifecycle:lifecycle-viewmodel-navigation3", version.ref = "android-lifecycle" }
-
+#androidx-work = { module = "androidx.work:work-runtime-kotlin", version.ref = "work" }
+androidx-work-runtime-ktx = { group = "androidx.work", name = "work-runtime-ktx", version.ref = "workRuntimeKtx" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

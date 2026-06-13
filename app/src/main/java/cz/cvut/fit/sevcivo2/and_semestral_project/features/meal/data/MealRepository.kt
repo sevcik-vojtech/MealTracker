@@ -44,5 +44,15 @@ class MealRepository(
     }
   }
 
+  suspend fun refreshMeals() {
+    try {
+      val meals = remoteDataSource.getMeals()
+      localDataSource.deleteAll()
+      localDataSource.insert(meals)
+    }
+    catch (t: Throwable) {
+      // Do nothing
+    }
+  }
 
 }
