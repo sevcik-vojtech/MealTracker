@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "624170213214",
+    "project_id": "and-semestral-project-sevcivo2",
+    "storage_bucket": "and-semestral-project-sevcivo2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:624170213214:android:7eefd0d35a47a5a15d79cf",
+        "android_client_info": {
+          "package_name": "cz.cvut.fit.sevcivo2.and_semestral_project"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCeuxxzmXF69K1xp5gUaX1opnumGT0b2xE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
