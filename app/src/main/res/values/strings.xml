@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">AND_semestral_project</string>
+    <string name="app_name">Meal tracker</string>
     <string name="calories">calories</string>
     <string name="fiber">fiber</string>
     <string name="alcohol">alcohol</string>

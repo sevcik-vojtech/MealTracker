@@ -26,8 +26,8 @@ class MealRepository(
   suspend fun getMeals(): MealResult {
     return try {
       val meals = localDataSource.getMealsStream().first()
-      if(meals.size == 0){ // TODO need to improve this logic
-        throw NoSuchElementException("Local database is empty") // Kulisarna
+      if(meals.size < 20){ // TODO need to improve this logic
+        throw NoSuchElementException("Local database is empty")
       }
       MealResult(meals, isSuccess = true)
     }
