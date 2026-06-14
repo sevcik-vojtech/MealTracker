@@ -4,6 +4,7 @@ plugins {
   alias(libs.plugins.ksp)
   alias(libs.plugins.kotlin.serialization)
   id("com.google.gms.google-services")
+  id("com.google.firebase.crashlytics")
 }
 
 android {
@@ -83,4 +84,5 @@ dependencies {
 
   implementation(platform("com.google.firebase:firebase-bom:34.14.1"))
   implementation("com.google.firebase:firebase-analytics")
+  implementation("com.google.firebase:firebase-crashlytics")
 }
